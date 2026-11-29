@@ -176,6 +176,29 @@ def video_article(it, lang, r, novideo, n_label):
 # ---------------- sesje zdjęciowe z panelu ----------------
 # Sesja „czern” (Czerń na własnych zasadach) jest zaszyta w build.py i nie ma pliku JSON — slug „czern” jest zarezerwowany.
 SESSION_RESERVED = ('czern', 'index')
+# Tytuł będący nazwą marki zostaje identyczny we wszystkich językach (tłumacz panelu inaczej przekręca np. NACHTMAHR → „Nocny”).
+SESSION_BRAND_TITLES = frozenset({'NACHTMAHR'})
+
+def _protect_brand_title(title):
+    """Jeśli tytuł w którymkolwiek języku to nazwa marki, wpisz tę nazwę we wszystkich językach tytułu."""
+    brand = None
+    if isinstance(title, str):
+        t = title.strip()
+        return t if t in SESSION_BRAND_TITLES else title
+    if not isinstance(title, dict):
+        return title
+    for lang in LANGS:
+        v = title.get(lang)
+        if isinstance(v, str) and v.strip() in SESSION_BRAND_TITLES:
+            brand = v.strip(); break
+    if brand is None:
+        for v in title.values():
+            if isinstance(v, str) and v.strip() in SESSION_BRAND_TITLES:
+                brand = v.strip(); break
+    if not brand:
+        return title
+    return {k: (brand if isinstance(v, str) else v) for k, v in title.items()}
+
 SESSION_IMG_RE = re.compile(r'^assets/img/uploads/sessions/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$')
 SESSION_MAX_PHOTOS, SESSION_FULL_MAX, SESSION_THUMB_MAX = 20, 500 * 1024, 100 * 1024   # twarde limity (zalecenie w docs: full ≤ 300 KB, thumb ≤ 40 KB)
 
@@ -251,7 +274,7 @@ def load_sessions():
         if cover:
             if _session_img(cover, f'{rel} cover', SESSION_FULL_MAX) is None: continue
         else: cover = photos[0]['full']
-        out.append(dict(slug=slug, title=s['title'], kicker=s.get('kicker') or {}, lead=s.get('lead') or {}, cover=cover, photos=photos, added=added))
+        out.append(dict(slug=slug, title=_protect_brand_title(s['title']), kicker=s.get('kicker') or {}, lead=s.get('lead') or {}, cover=cover, photos=photos, added=added))
     out.sort(key=lambda x: (x['added'], x['slug']), reverse=True)   # najnowsze pierwsze
     return out
 
