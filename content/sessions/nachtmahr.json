@@ -1,0 +1,94 @@
+{
+ "slug": "nachtmahr",
+ "title": {
+  "en": "NACHTMAHR",
+  "pl": "Nocny",
+  "es": "Noche",
+  "pt": "Noite",
+  "it": "notte",
+  "ja": "夜間",
+  "zh": "夜晚",
+  "fr": "Soirée",
+  "de": "Nachmittag"
+ },
+ "lead": {
+  "en": "NACHTMAHR A study in fashion, form & presence Concepts · materials · visual stories Not yet available ONE DESIGN. ENDLESS INTERPRETATIONS.",
+  "pl": "NACHTMAHR Badanie na temat mody, formy i obecności Koncepcje · materiały · opowieści wizualne Jeszcze nie dostępne ONE DESIGN.",
+  "es": "NACHTMAHR Un estudio en moda, forma y presencia Conceptos · materiales · historias visuales Aún no está disponible ONE DESIGN.",
+  "pt": "NACHTMAHR Um estudo em moda, forma e presença Conceitos · materiais · histórias visuais Ainda não disponível ONE DESIGN.",
+  "it": "NACHTMAHR Uno studio in moda, forma e presenza Concepti · materiali · storie visive Non ancora disponibile UN DESIGN. INTERPRETAZIONI INFINITI.",
+  "ja": "NACHTMAHR A study in fashion, form & presence Concepts · materials · visual stories Not yet available ONE DESIGN. ENDLESS INTERPRETATIONS.",
+  "zh": "NACHTMAHR 在时尚,形式和存在的研究 概念 · 材料 · 视觉故事 尚未提供 ONE DESIGN. ENDLESS INTERPRETATIONS。",
+  "fr": "NACHTMAHR Une étude sur la mode, la forme et la présence Concepts · matériaux · histoires visuelles Pas encore disponible ONE DESIGN.",
+  "de": "NACHTMAHR Eine Studie in Mode, Form & Präsenz Konzepte · Materialien · visuelle Geschichten Noch nicht verfügbar EIN DESIGN. ENDLESS INTERPRETATIONS."
+ },
+ "cover": "assets/img/uploads/sessions/nachtmahr/09.webp",
+ "photos": [
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/01.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/01-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/02.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/02-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/03.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/03-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/04.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/04-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/05.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/05-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/06.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/06-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/07.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/07-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/08.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/08-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/nachtmahr/09.webp",
+   "thumb": "assets/img/uploads/sessions/nachtmahr/09-thumb.webp"
+  }
+ ],
+ "added": "2026-11-29",
+ "hidden": false,
+ "source": "panel",
+ "_auto": {
+  "title": {
+   "pl": "ebacba3c8d7b9ebf",
+   "es": "2e690fc6e52e7b14",
+   "pt": "e8845dcecfce4691",
+   "it": "e6cca5fcd784dfec",
+   "ja": "341feabbe3c0259b",
+   "zh": "b77ea2b347b83247",
+   "fr": "b3ce5f5247f0fe95",
+   "de": "3a37f9098875bced",
+   "from": "en",
+   "src": "6cc8878088943c3e"
+  },
+  "lead": {
+   "pl": "c464e27966e858e9",
+   "es": "f446265d6cd6de3b",
+   "pt": "363156c4dbe61bbf",
+   "it": "650e40f36c040825",
+   "ja": "40ddf06d8bebe6aa",
+   "zh": "f68bc21f781c26fa",
+   "fr": "d42e217885715731",
+   "de": "97c339a8405243d5",
+   "from": "en",
+   "src": "db7e0345b6e9343c"
+  },
+  "photos": {}
+ }
+}
