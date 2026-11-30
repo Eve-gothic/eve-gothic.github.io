@@ -1,0 +1,94 @@
+{
+ "slug": "velvet-rebellion-new-album",
+ "title": {
+  "en": "Velvet Rebellion. New album!",
+  "pl": "Velvet Rebellion - nowy album!",
+  "es": "Velvet Rebellion, nuevo álbum!",
+  "pt": "Velvet Rebellion lança novo álbum!",
+  "it": "Velvet Rebellion, il nuovo album!",
+  "ja": "Velvet Rebellion 新アルバム!",
+  "zh": "《Velvet Rebellion》新专辑!",
+  "fr": "Velvet Rebellion : un nouvel album !",
+  "de": "Velvet Rebellion – Neues Album!"
+ },
+ "lead": {
+  "en": "Happy Velvet Rebellion day, rockers! New album!",
+  "pl": "Happy Velvet Rebellion Day, rockers! – nowy album!",
+  "es": "¡Happy Velvet Rebellion Day, rockers! nuevo álbum!",
+  "pt": "Happy Velvet Rebellion Day, Rockers! - Novo álbum!",
+  "it": "Happy Velvet Rebellion Day, rockers! è un nuovo album!",
+  "ja": "「Happy Velvet Rebellion Day, Rockers! New Album!",
+  "zh": "快乐的复兴日,摇滚!新专辑!",
+  "fr": "Happy Velvet Rebellion Day, rockers ! : un nouvel album !",
+  "de": "Happy Velvet Rebellion Day, Rockers! - Neues Album!"
+ },
+ "cover": "assets/img/uploads/sessions/velvet-rebellion-new-album/09.webp",
+ "photos": [
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/01.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/01-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/02.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/02-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/03.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/03-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/04.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/04-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/05.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/05-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/06.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/06-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/07.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/07-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/08.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/08-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/velvet-rebellion-new-album/09.webp",
+   "thumb": "assets/img/uploads/sessions/velvet-rebellion-new-album/09-thumb.webp"
+  }
+ ],
+ "added": "2026-11-30",
+ "hidden": false,
+ "source": "panel",
+ "_auto": {
+  "title": {
+   "pl": "dbde6e34a518b6ae",
+   "es": "99c0ccf2fa9ad24d",
+   "pt": "feed083a8d3b5ab9",
+   "it": "862af0381d665b17",
+   "ja": "8f4400f883969fd0",
+   "zh": "9bac389351999ea4",
+   "fr": "3fe00c86d9ab8129",
+   "de": "6074616207a0859e",
+   "from": "en",
+   "src": "2028e793f806f130"
+  },
+  "lead": {
+   "pl": "1d1f77e4b97b1d4c",
+   "es": "b133b969cc6e65e0",
+   "pt": "16592f0f1889dbad",
+   "it": "f0071763fdba678c",
+   "ja": "a4be9222e9c39dff",
+   "zh": "fbccf4799155a790",
+   "fr": "2be3356351a287ea",
+   "de": "fb740f45f7b31d05",
+   "from": "en",
+   "src": "c4fbadbbc4b51b5e"
+  },
+  "photos": {}
+ }
+}
