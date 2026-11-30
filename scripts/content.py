@@ -177,7 +177,28 @@ def video_article(it, lang, r, novideo, n_label):
 # Sesja „czern” (Czerń na własnych zasadach) jest zaszyta w build.py i nie ma pliku JSON — slug „czern” jest zarezerwowany.
 SESSION_RESERVED = ('czern', 'index')
 # Tytuł będący nazwą marki zostaje identyczny we wszystkich językach (tłumacz panelu inaczej przekręca np. NACHTMAHR → „Nocny”).
-SESSION_BRAND_TITLES = frozenset({'NACHTMAHR'})
+SESSION_BRAND_TITLES = frozenset({'NACHTMAHR', 'Velvet Rebellion', 'SOVEREIGN'})
+# Nazwy marek, które mogą stać W ŚRODKU tytułu/zajawki (np. „Happy Velvet Rebellion Day”). Jeśli tekst źródłowy zawiera nazwę,
+# a tłumaczenie z panelu ją zgubiło (np. zh „快乐的复兴日”), build bierze dla tego języka tekst źródłowy i ostrzega.
+SESSION_BRAND_NAMES = ('NACHTMAHR', 'Velvet Rebellion', 'SOVEREIGN')
+
+def _src_lang(s, field):
+    a = (s.get('_auto') or {}).get(field) or {}
+    return a.get('from') or 'pl'
+
+def _protect_brand_names(text, src_lang, where=''):
+    """{lang: tekst}: języki, w których zginęła nazwa marki obecna w tekście źródłowym, dostają tekst źródłowy."""
+    if not isinstance(text, dict): return text
+    src = text.get(src_lang) if isinstance(text.get(src_lang), str) else next((text[l] for l in LANGS if isinstance(text.get(l), str)), None)
+    if not src: return text
+    brands = [b for b in SESSION_BRAND_NAMES if b.lower() in src.lower()]
+    if not brands: return text
+    out = dict(text)
+    for l, v in text.items():
+        if isinstance(v, str) and any(b.lower() not in v.lower() for b in brands):
+            print(f'UWAGA: {where} [{l}] tłumaczenie zgubiło nazwę marki ({", ".join(brands)}) — używam tekstu źródłowego')
+            out[l] = src
+    return out
 
 def _protect_brand_title(title):
     """Jeśli tytuł w którymkolwiek języku to nazwa marki, wpisz tę nazwę we wszystkich językach tytułu."""
@@ -274,7 +295,7 @@ def load_sessions():
         if cover:
             if _session_img(cover, f'{rel} cover', SESSION_FULL_MAX) is None: continue
         else: cover = photos[0]['full']
-        out.append(dict(slug=slug, title=_protect_brand_title(s['title']), kicker=s.get('kicker') or {}, lead=s.get('lead') or {}, cover=cover, photos=photos, added=added))
+        out.append(dict(slug=slug, title=_protect_brand_names(_protect_brand_title(s['title']), _src_lang(s, 'title'), f'{rel} title'), kicker=_protect_brand_names(s.get('kicker') or {}, _src_lang(s, 'kicker'), f'{rel} kicker'), lead=_protect_brand_names(s.get('lead') or {}, _src_lang(s, 'lead'), f'{rel} lead'), cover=cover, photos=photos, added=added))
     out.sort(key=lambda x: (x['added'], x['slug']), reverse=True)   # najnowsze pierwsze
     return out
 
