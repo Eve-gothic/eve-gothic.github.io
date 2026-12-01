@@ -180,7 +180,7 @@ SESSION_RESERVED = ('czern', 'index')
 SESSION_BRAND_TITLES = frozenset({'NACHTMAHR', 'Velvet Rebellion', 'SOVEREIGN'})
 # Nazwy marek, które mogą stać W ŚRODKU tytułu/zajawki (np. „Happy Velvet Rebellion Day”). Jeśli tekst źródłowy zawiera nazwę,
 # a tłumaczenie z panelu ją zgubiło (np. zh „快乐的复兴日”), build bierze dla tego języka tekst źródłowy i ostrzega.
-SESSION_BRAND_NAMES = ('NACHTMAHR', 'Velvet Rebellion', 'SOVEREIGN')
+SESSION_BRAND_NAMES = ('NACHTMAHR', 'Velvet Rebellion', 'SOVEREIGN', 'Nyx Graves')
 
 def _src_lang(s, field):
     a = (s.get('_auto') or {}).get(field) or {}
@@ -219,6 +219,64 @@ def _protect_brand_title(title):
     if not brand:
         return title
     return {k: (brand if isinstance(v, str) else v) for k, v in title.items()}
+
+# Emotki w tłumaczeniu sesji mają być te same co w tekście źródłowym (panel potrafi zamienić 🖤 na 😍 / 🙂 / ↓).
+_EMOJI_RE = re.compile(
+    r'(?:'
+    r'[\U0001F1E6-\U0001F1FF]{2}'
+    r'|[#*0-9]\uFE0F?\u20E3'
+    r'|(?:[\u2193\u2B07\u2661\u2665\u2763\u2764'
+    r'\U00002300-\U000023FF\U00002600-\U000026FF\U00002700-\U000027BF'
+    r'\U00002B00-\U00002BFF\U0001F000-\U0001F0FF\U0001F300-\U0001FAFF]'
+    r'[\U0001F3FB-\U0001F3FF]?'
+    r'\uFE0F?'
+    r'(?:\u200D(?:[\U00002300-\U000023FF\U00002600-\U000027BF\U0001F300-\U0001FAFF]'
+    r'[\U0001F3FB-\U0001F3FF]?\uFE0F?))*)'
+    r')'
+)
+
+def _emoji_list(s):
+    return _EMOJI_RE.findall(s)
+
+def _replace_emojis(text, wanted):
+    """Zamienia emotki w tekście na listę `wanted` (w tej samej kolejności); nadmiar usuwa, brakujące dopina po ostatniej."""
+    ms = list(_EMOJI_RE.finditer(text))
+    if not wanted:
+        out = _EMOJI_RE.sub('', text)
+        return re.sub(r'[ \t]{2,}', ' ', out).strip()
+    if not ms:
+        sep = '' if not text or text[-1].isspace() else ' '
+        return text + sep + ''.join(wanted)
+    parts, last = [], 0
+    for i, m in enumerate(ms):
+        parts.append(text[last:m.start()])
+        if i < len(wanted):
+            parts.append(wanted[i])
+            if i == len(ms) - 1 and len(wanted) > len(ms):
+                parts.append(''.join(wanted[len(ms):]))
+        last = m.end()
+    parts.append(text[last:])
+    return ''.join(parts)
+
+def _sync_emojis(text, src_lang, where=''):
+    """Jeśli zestaw emotek w tłumaczeniu różni się od tekstu źródłowego, wstaw emotki źródłowe i wypisz UWAGA."""
+    if not isinstance(text, dict):
+        return text
+    src = text.get(src_lang) if isinstance(text.get(src_lang), str) else next((text[l] for l in LANGS if isinstance(text.get(l), str)), None)
+    if not isinstance(src, str):
+        return text
+    wanted = _emoji_list(src)
+    out = dict(text)
+    for lang, v in text.items():
+        if lang == src_lang or not isinstance(v, str):
+            continue
+        have = _emoji_list(v)
+        if have == wanted:
+            continue
+        new = _replace_emojis(v, wanted)
+        print(f'UWAGA: {where} [{lang}] emotki inne niż w tekście źródłowym — poprawiam {have!r} → {wanted!r}')
+        out[lang] = new
+    return out
 
 SESSION_IMG_RE = re.compile(r'^assets/img/uploads/sessions/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$')
 SESSION_MAX_PHOTOS, SESSION_FULL_MAX, SESSION_THUMB_MAX = 20, 500 * 1024, 100 * 1024   # twarde limity (zalecenie w docs: full ≤ 300 KB, thumb ≤ 40 KB)
@@ -289,13 +347,14 @@ def load_sessions():
                 if gwh is None: continue
             alt = p.get('alt')
             if not _text_ok(alt): warn(f'{what}: alt musi być tekstem albo obiektem'); continue
+            alt = _sync_emojis(_protect_brand_names(alt or {}, _src_lang(s, 'photos'), f'{what} alt'), _src_lang(s, 'photos'), f'{what} alt')
             photos.append(dict(full=p['full'], thumb=thumb or p['full'], w=gwh[0], h=gwh[1], alt=alt or {}))
         if not photos: warn(f'{rel}: żadne zdjęcie nie przeszło sprawdzenia — sesja pominięta'); continue
         cover = s.get('cover')
         if cover:
             if _session_img(cover, f'{rel} cover', SESSION_FULL_MAX) is None: continue
         else: cover = photos[0]['full']
-        out.append(dict(slug=slug, title=_protect_brand_names(_protect_brand_title(s['title']), _src_lang(s, 'title'), f'{rel} title'), kicker=_protect_brand_names(s.get('kicker') or {}, _src_lang(s, 'kicker'), f'{rel} kicker'), lead=_protect_brand_names(s.get('lead') or {}, _src_lang(s, 'lead'), f'{rel} lead'), cover=cover, photos=photos, added=added))
+        out.append(dict(slug=slug, title=_sync_emojis(_protect_brand_names(_protect_brand_title(s['title']), _src_lang(s, 'title'), f'{rel} title'), _src_lang(s, 'title'), f'{rel} title'), kicker=_sync_emojis(_protect_brand_names(s.get('kicker') or {}, _src_lang(s, 'kicker'), f'{rel} kicker'), _src_lang(s, 'kicker'), f'{rel} kicker'), lead=_sync_emojis(_protect_brand_names(s.get('lead') or {}, _src_lang(s, 'lead'), f'{rel} lead'), _src_lang(s, 'lead'), f'{rel} lead'), cover=cover, photos=photos, added=added))
     out.sort(key=lambda x: (x['added'], x['slug']), reverse=True)   # najnowsze pierwsze
     return out
 
