@@ -1,0 +1,114 @@
+{
+ "slug": "z-moja-nyx-graves",
+ "title": {
+  "pl": "Z moją Nyx Graves 🖤🖤🖤",
+  "en": "With my Nyx Graves 🙂 🙂 🙂",
+  "es": "Con mi Nyx Graves 😍😍",
+  "pt": "Com o meu Nyx Graves 😍😍",
+  "it": "Con il mio Nyx Graves 😍😍",
+  "ja": "Nyx Graves ↓↓↓",
+  "zh": "我的 Nyx Graves ↓↓↓",
+  "fr": "Avec mon Nyx Graves 😍😍",
+  "de": "Mit meinem Nyx Graves 😍😍"
+ },
+ "lead": {
+  "pl": "Z moją kochaną Duszyczką. Uwielbiam Cię! [https://www.instagram.com/nyx.graves/]",
+  "en": "I love you! [https://www.instagram.com/nyx.graves/]",
+  "es": "Con mi alma querida. ¡Te amo! [https://www.instagram.com/nyx.graves/]",
+  "pt": "Com minha querida alma. Eu te amo! [https://www.instagram.com/nyx.graves/]",
+  "it": "Con la mia amata anima. Ti amo! [https://www.instagram.com/nyx.graves/]",
+  "ja": "あなたを愛しています! [https://www.instagram.com/nyx.graves/]",
+  "zh": "我爱你! 我爱你! [https://www.instagram.com/nyx.graves/]",
+  "fr": "Je t'aime ! [https://www.instagram.com/nyx.graves/]",
+  "de": "Ich liebe dich! [https://www.instagram.com/nyx.graves/]"
+ },
+ "cover": "assets/img/uploads/sessions/z-moja-nyx-graves/13.webp",
+ "photos": [
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/01.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/01-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/02.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/02-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/03.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/03-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/04.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/04-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/05.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/05-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/06.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/06-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/07.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/07-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/08.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/08-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/09.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/09-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/10.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/10-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/11.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/11-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/12.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/12-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/13.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/13-thumb.webp"
+  },
+  {
+   "full": "assets/img/uploads/sessions/z-moja-nyx-graves/14.webp",
+   "thumb": "assets/img/uploads/sessions/z-moja-nyx-graves/14-thumb.webp"
+  }
+ ],
+ "added": "2026-12-01",
+ "hidden": false,
+ "source": "panel",
+ "_auto": {
+  "title": {
+   "en": "07a971f010344efd",
+   "es": "e913a23fe625f41a",
+   "pt": "cfd9ecf0b8b3d36e",
+   "it": "44498e4f36cc9118",
+   "ja": "bf15fb3e1f648936",
+   "zh": "af3923d09b33a28d",
+   "fr": "bccc235c9d437798",
+   "de": "9ce15d1395d2d9f7",
+   "from": "pl",
+   "src": "eb1e54eee82486ba"
+  },
+  "lead": {
+   "en": "2abead2981d9ec8d",
+   "es": "8388266fb3c36905",
+   "pt": "1f6b81f75f6cf652",
+   "it": "ecdaad139296d827",
+   "ja": "2bee481b386a9905",
+   "zh": "d6294d09b3ed5faf",
+   "fr": "e45163b6ed7340d7",
+   "de": "3db6281a54769239",
+   "from": "pl",
+   "src": "491295cd736afdc2"
+  },
+  "photos": {}
+ }
+}
