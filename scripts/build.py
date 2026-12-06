@@ -15,6 +15,7 @@ from i18n import *
 from creators_i18n import CR   # podstrona „Dla twórców” (usługa)
 from pwa import pwa_head, build_pwa, TXT as PWA_TXT   # warstwa PWA (apka na telefon) — Gry
 from ads import ad_banner, ad_script, build_ads_js   # reklama własna usługi (baner, okienko, pasek po komiksie)
+from hotline_i18n import UI as HLUI, LEGAL as HLLEGAL   # infolinia „Zadzwoń do Eve” (teksty w 9 językach)
 import content   # dane z panelu „Eve Admin”: content/gallery.json, content/posts/*.json, content/ads.json (docs/admin-data-format.md)
 GAL = content.load_gallery(); SPONSOR = content.load_sponsor()
 SESSIONS_PANEL = content.load_sessions()      # content/sessions/*.json — nowe sesje zdjęciowe z panelu (/sesje/<slug>/); „czern” zostaje zaszyta niżej
@@ -416,7 +417,7 @@ def home(lang, posts):
     gbar = lambda u: f'<p class="small gnote">{t["notshowing"]}</p><div class="gbar">{newtab(u)}<button class="cta" type="button" data-fs>{t["fs"]}</button></div>'
     blog = cards(posts[lang][:3], r, lang)
     out += topbar(lang, path, alts) + f'''
-<main id="top">
+{HOTLINE_RETURN_JS}<main id="top">
 <section class="cover">
  <div class="cover-img"><img src="{img('londyn', True)}" alt="{t['cover_alt']}" fetchpriority="high"></div>
  <div class="cover-txt"><span class="sc">{t['kicker']}</span>
@@ -428,6 +429,7 @@ def home(lang, posts):
 </section>
 {SLOT}
 <div class="wrap">
+{hotline_teaser(lang, r)}
 <section id="o-eve" class="sec">
  <div class="head"><span class="no">I</span><h2>{t['about_h']}</h2></div>
  <div class="about">
@@ -886,6 +888,7 @@ def linki_page(lang, posts, path=None):
         cv = p['cover'] and (p['cover'] + '-thumb' if os.path.exists(os.path.join(ROOT, f'assets/img/{p["cover"]}-thumb.webp')) else p['cover'])
         ph = f'<img src="{r}assets/img/{cv}.webp" alt="" width="56" height="56" loading="lazy">' if cv else '✦'
         links += btn(utm(r + path_post(lang, p['slug'])), p['title'], L['latest'], ph, cls=' feat', ev='latest-post')
+    links += btn(utm(r + path_hotline(lang)), HLUI[lang]['nav'], HLUI[lang]['kicker'], SVG_PHONE.replace('<svg ', '<svg width="22" height="22" '), ev='hotline')
     links += btn(utm(r + path_komiks(lang)), L['comic'], L['comic_sub'], '✎', ev='komiks')
     links += btn(utm(f'{BRAWLER}?lang={brawler_lang(lang)}'), L['brawler'], L['brawler_sub'], '✊\ufe0e', ev='brawler')
     links += btn(utm(f'{PENALTY}?lang={penalty_lang(lang)}'), L['penalty'], L['penalty_sub'], '⚽', ev='penalty')
@@ -927,6 +930,134 @@ def linki_page(lang, posts, path=None):
 
 def json_str(s):
     import json; return json.dumps(s, ensure_ascii=False)
+
+# ── Infolinia głosowa „Zadzwoń do Eve” (6.12.2026) — telefon na ekranie, cennik, regulamin, polityka prywatności ──
+# >>> JEDYNE miejsce z linkami płatności i cenami. Po przełączeniu Stripe na live podmień 3 adresy `link` (bez „test_” w ścieżce), uruchom build.py.
+HOTLINE_PACKS = [
+    dict(min=5,  price=3.49, link='https://buy.stripe.com/test_eVq7sN2MO5LTakVcBs67S00'),   # sandbox
+    dict(min=10, price=5.99, link='https://buy.stripe.com/test_9B65kF5Z04HPfFf59067S01'),   # sandbox
+    dict(min=20, price=9.99, link='https://buy.stripe.com/test_6oU8wRgDEfmteBbgRI67S02'),   # sandbox (zweryfikowany w Stripe 6.12: plink_1UjPftR3KFgfZwn2XYs0CDE8)
+]
+HOTLINE_CUR = '£'
+HOTLINE_API = 'https://eve-gothic-voice.pages.dev'      # Worker eve-voice (Gry): /eve-voice.js, /status, /session
+HOTLINE_TRIAL_S, HOTLINE_MAXCALL_MIN = 40, 30
+HOTLINE_UPDATED = datetime.date(2026, 12, 6)             # data „ostatnia aktualizacja” regulaminu i polityki prywatności
+# Dane operatora do regulaminu/polityki. `name` i `email` są już publiczne na stronie (stopka „© Daniel Wodziński”, e-mail usługi „Dla twórców”) — DO POTWIERDZENIA przez Daniela.
+# `extra` = opcjonalnie adres siedziby / numer firmy / VAT (jedno zdanie, po angielsku lub neutralnie, np. „Address: …”). Puste = pomijane.
+HOTLINE_LEGAL = dict(name='Daniel Wodziński', email=SERVICE_CONTACT_EMAIL, extra='')
+HOTLINE_PHOTO = 'assets/img/infolinia/eve-phone.webp'
+SVG_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>'
+def path_hotline(lang): return 'infolinia/' if lang == 'pl' else lang + '/call-eve/'
+def path_hl_terms(lang): return path_hotline(lang) + ('regulamin/' if lang == 'pl' else 'terms/')
+def path_hl_priv(lang): return path_hotline(lang) + ('prywatnosc/' if lang == 'pl' else 'privacy/')
+def hl_money(v, lang): s = f'{v:.2f}'; return HOTLINE_CUR + (s if lang in ('en', 'ja', 'zh') else s.replace('.', ','))
+def hl_prices(lang):
+    U = HLUI[lang]
+    return ', '.join(f'{U["min"].format(n=k["min"])} {hl_money(k["price"], lang)}' for k in HOTLINE_PACKS)
+def hl_fill(txt, lang):
+    L = HOTLINE_LEGAL
+    return (txt.replace('{name}', L['name']).replace('{email}', L['email']).replace('{extra}', (' ' + L['extra']) if L['extra'] else '')
+               .replace('{prices}', hl_prices(lang)).replace('{trial}', str(HOTLINE_TRIAL_S)).replace('{maxcall}', str(HOTLINE_MAXCALL_MIN)))
+
+def hotline_page(lang):
+    t, U = T[lang], HLUI[lang]; path = path_hotline(lang); r = root_for(path)
+    alts = {l: path_hotline(l) for l in LANGS}
+    og = f'og/hotline-{lang}.jpg'
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":' + json_str(U['title']) + ',"description":' + json_str(U['desc'])
+          + ',"url":"' + SITE + path + '","inLanguage":"' + HTML_LANG[lang] + '","isPartOf":{"@id":"' + SITE + '#website"}}</script>')
+    out = head(lang, path, U['title'], U['desc'], alts, og, 'website', ld)
+    cfg = dict(api=HOTLINE_API, ui={k: v for k, v in U.items() if isinstance(v, str)})
+    cfgjson = json_str(cfg).replace('</', '<\\/')
+    packs = ''
+    best = max(HOTLINE_PACKS, key=lambda k: k['min'])
+    for k in HOTLINE_PACKS:
+        per = '≈ ' + U['per'].format(x=hl_money(k['price'] / k['min'], lang))
+        ribbon = f'<span class="ribbon">{U["best"]}</span>' if k is best else ''
+        disabled = '' if k['link'] else ' disabled'
+        label = U['buy'].format(n=k['min']) if k['link'] else U['soon']
+        packs += (f'<li class="hl-pack{" best" if k is best else ""}">{ribbon}<span class="mins">{U["min"].format(n=k["min"])}</span>'
+                  f'<span class="price">{hl_money(k["price"], lang)}</span><span class="per">{per}</span>'
+                  f'<button class="cta{" fill" if k is best else ""}" type="button" data-buy="{esc(k["link"])}"{disabled} data-goatcounter-click="hotline-buy-{k["min"]}">{label}</button></li>')
+    steps = ''.join(f'<li><span class="n" aria-hidden="true">{ROMAN[i]}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(U['steps']))
+    notes = ''.join(f'<li>{n}</li>' for n in U['notices'])
+    tl = f'<a href="{r}{path_hl_terms(lang)}">{U["terms_l"]}</a>'; pl = f'<a href="{r}{path_hl_priv(lang)}">{U["priv_l"]}</a>'
+    note = U['terms_note'].format(terms=tl, privacy=pl)
+    out += topbar(lang, path, alts, solid=True) + f"""
+<main class="wrap hl">
+<section class="bloghead khead hlhero"><span class="sc">{U['kicker']}</span>
+<h1>{U['h1']}</h1><p>{U['lead']}</p></section>
+<section class="hl-stage" aria-label="{esc(U['h1'])}">
+ <div class="hl-phonewrap">
+  <div class="hl-phone" id="hl-phone" data-state="idle" data-blocked="0">
+   <div class="hl-screen">
+    <span class="hl-island" aria-hidden="true"></span>
+    <div class="hl-sbar" aria-hidden="true"><span>EVE</span><span class="hl-sig"><i></i><i></i><i></i><i></i></span></div>
+    <div class="hl-photo"><img src="{r}{HOTLINE_PHOTO}" alt="{esc(U['sub'])}" width="900" height="900" fetchpriority="high"></div>
+    <div class="hl-body">
+     <span class="hl-aitag">✦ {U['ai']}</span>
+     <h2 class="hl-name">{U['who']}</h2>
+     <p class="hl-line" id="hl-line" aria-live="polite">{U['l_idle']}</p>
+     <div class="hl-timerwrap"><span class="hl-timer" id="hl-timer">00:{HOTLINE_TRIAL_S:02d}</span><small>{U['left']}</small></div>
+     <p class="hl-chip" id="hl-chip" data-kind="">{U['loading']}</p>
+     <p class="hl-msg" id="hl-msg" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="hl-actions">
+     <button class="hl-resume" id="hl-resume" type="button" hidden>{U['resume']}</button>
+     <button class="hl-call" id="hl-call" type="button" aria-label="{esc(U['call'])}" data-goatcounter-click="hotline-call">{SVG_PHONE}</button>
+     <span class="hl-calllbl" id="hl-calllbl">{U['call']}</span>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="hl-side">
+  <h2>{U['how_h']}</h2>
+  <ol class="hl-steps">{steps}</ol>
+  <ul class="hl-notes" aria-label="{esc(U['notice_h'])}">{notes}</ul>
+ </div>
+</section>
+<section id="cennik" class="sec crsec" aria-labelledby="hl-price-h">
+ <div class="head"><span class="no" aria-hidden="true">I</span><h2 id="hl-price-h">{U['price_h']}</h2></div>
+ <p class="small crintro" style="text-align:center;margin:-10px auto 30px">{U['price_lead']}</p>
+ <ul class="hl-packs" aria-label="{esc(U['packs_aria'])}">{packs}</ul>
+ <p class="hl-paynote">{note}<br><small>{U['pay_note']}</small></p>
+</section>
+<div class="postnav" style="margin-bottom:60px"><a class="cta" href="{r}{path_home(lang)}">{U['back_home']}</a></div>
+<div style="height:30px"></div>
+</main>
+<script id="hl-cfg" type="application/json">{cfgjson}</script>
+<script type="module" src="{r}js/hotline.js"></script>
+""" + footer(lang, path, ads=False)
+    return out
+
+def hotline_legal_page(lang, kind):
+    t, U, Lg = T[lang], HLUI[lang], HLLEGAL[lang]
+    path = path_hl_terms(lang) if kind == 'terms' else path_hl_priv(lang); r = root_for(path)
+    alts = {l: (path_hl_terms(l) if kind == 'terms' else path_hl_priv(l)) for l in LANGS}
+    title, h1, lead, items = (Lg['terms_title'], Lg['terms_h1'], Lg['terms_lead'], Lg['terms']) if kind == 'terms' else (Lg['priv_title'], Lg['priv_h1'], Lg['priv_lead'], Lg['priv'])
+    desc = lead
+    out = head(lang, path, title, desc, alts, f'og/hotline-{lang}.jpg', 'article')
+    body = ''.join(f'<h2>{esc(h)}</h2><p>{esc(hl_fill(p, lang)).replace("&#x27;", chr(39))}</p>' for h, p in items)
+    other = (path_hl_priv(lang), U['priv_l']) if kind == 'terms' else (path_hl_terms(lang), U['terms_l'])
+    out += topbar(lang, path, alts, solid=True) + f"""
+<main class="wrap hl-legal">
+<article class="post"><div class="meta"><span class="sc">{U['kicker']}</span></div>
+<h1>{esc(h1)}</h1><p class="deck">{esc(lead)}</p><p class="small upd">{U['updated']}: {fmt_date(HOTLINE_UPDATED, lang)}</p>
+<div class="body">{body}</div>
+<div class="postnav"><a class="cta" href="{r}{path_hotline(lang)}">{U['back_hotline']}</a> <a class="cta" href="{r}{other[0]}">{esc(other[1])} →</a></div>
+</article></main>
+""" + footer(lang, path, ads=False)
+    return out
+
+def hotline_teaser(lang, r):
+    U = HLUI[lang]
+    return (f'<a class="hl-teaser" href="{r}{path_hotline(lang)}" data-goatcounter-click="hotline-teaser"><span class="av"><img src="{r}assets/img/infolinia/eve-phone-thumb.webp" alt="" width="92" height="92" loading="lazy"><i>{SVG_PHONE}</i></span>'
+            f'<span><span class="sc">{U["kicker"]}</span><h3>{U["card_h"]}</h3><p>{U["card_p"]}</p></span><span class="cta fill">{U["card_cta"]}</span></a>')
+
+# Stripe wraca na stronę główną (?eve_call=paid); ten skrypt odsyła na stronę infolinii w języku, w którym klient był.
+HOTLINE_RETURN_JS = ("<script>(function(){try{if(new URLSearchParams(location.search).get('eve_call')!=='paid')return;"
+                     "var p=localStorage.getItem('eveHotlinePath')||'';if(!/^\\/[A-Za-z0-9\\/_-]*$/.test(p)||p.indexOf('//')>-1)p='/" + path_hotline('pl') + "';"
+                     "location.replace(p+'?eve_call=paid')}catch(e){}})()</script>")
+
 
 def feed(lang, posts):
     t = T[lang]; items = ''
@@ -982,6 +1113,10 @@ def main():
                 os.remove(og)
         og_image(os.path.join(ROOT, f'og/creators-{l}.jpg'), 'eve-londyn', CR[l]['kicker'], CR[l]['h1'], lang=l)
         write(path_creators(l) + 'index.html', creators_page(l))
+        og_image(os.path.join(ROOT, f'og/hotline-{l}.jpg'), HOTLINE_PHOTO, HLUI[l]['kicker'], HLUI[l]['h1'], lang=l)
+        write(path_hotline(l) + 'index.html', hotline_page(l))
+        write(path_hl_terms(l) + 'index.html', hotline_legal_page(l, 'terms'))
+        write(path_hl_priv(l) + 'index.html', hotline_legal_page(l, 'privacy'))
         og_image(os.path.join(ROOT, f'og/linki-{l}.jpg'), 'assets/img/eve-spojrzenie-noir.webp', LINKI[l]['kicker'], LINKI[l]['bio'].split(' · ')[0], lang=l)
         write(path_linki(l) + 'index.html', linki_page(l, posts))
         write(path_blog(l) + 'feed.xml', feed(l, posts))
@@ -990,7 +1125,7 @@ def main():
         pass  # bramka 18+ usunięta na prośbę Daniela (5.11.2026)   # bramka 18+ — celowo NIE w sitemap.xml
     build_sessions(write)   # /sesje/<slug>/ (czern + content/sessions/*.json) w 9 językach + OG
     write('en/linki/index.html', linki_page('en', posts, 'en/linki/'))   # kopia EN (canonical -> /linki/)
-    urls = [path_home(l) for l in LANGS] + [path_linki(l) for l in LINKI_ORDER] + [path_komiks(l) for l in COMIC_LANGS] + [path_komiks2(l) for l in COMIC_LANGS] + ([path_komiks3(l) for l in COMIC_LANGS] if COMIC3_PUBLISHED else []) + [path_sesja(l) for l in LANGS] + [path_session(l, x['slug']) for x in SESSIONS_PANEL for l in LANGS] + [path_creators(l) for l in LANGS] + [path_blog(l) for l in LANGS] + [path_post(l, p['slug']) for l in LANGS for p in posts[l]]
+    urls = [path_home(l) for l in LANGS] + [path_hotline(l) for l in LANGS] + [path_hl_terms(l) for l in LANGS] + [path_hl_priv(l) for l in LANGS] + [path_linki(l) for l in LINKI_ORDER] + [path_komiks(l) for l in COMIC_LANGS] + [path_komiks2(l) for l in COMIC_LANGS] + ([path_komiks3(l) for l in COMIC_LANGS] if COMIC3_PUBLISHED else []) + [path_sesja(l) for l in LANGS] + [path_session(l, x['slug']) for x in SESSIONS_PANEL for l in LANGS] + [path_creators(l) for l in LANGS] + [path_blog(l) for l in LANGS] + [path_post(l, p['slug']) for l in LANGS for p in posts[l]]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     build_ads_js(write)   # js/ads.js (przed build_pwa — wchodzi do pamięci offline)
     build_pwa(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME)   # manifest, sw.js, js/pwa.js, offline.html, ikony (po stronach — wersja cache z ich treści)
