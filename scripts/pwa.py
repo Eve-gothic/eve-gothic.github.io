@@ -6,7 +6,7 @@ Wywoływane z build.py:
   build_pwa(ROOT, write) -> generuje manifest.webmanifest, sw.js, js/pwa.js, <lang>/offline.html, assets/pwa/*.png
 Właścicielka warstwy PWA: Gry. Treści strony (wpisy, komiksy) są poza tym plikiem.
 Gry w apce: /gry/karne/ i /gry/brawler/ = zbudowane dist gier, aktualizacja jednym poleceniem: scripts/sync_games.sh
-  (każda gra ma własny sw.js ze scope /gry/<gra>/; SW strony nie cache'uje /gry/ i nie kasuje cache gier).
+  (każda gra ma własny sw.js ze scope /gry/<gra>/; /eve-band-demo/ też jest omijane; SW strony nie cache'uje tych ścieżek i nie kasuje ich cache).
 Powiadomienia push: Worker eve-push (/workspace/eve-push, prywatny). Przycisk „Włącz powiadomienia” pojawia się
   dopiero, gdy PUSH_API poniżej nie jest puste; wysyłka: node /workspace/eve-push/scripts/notify.mjs (README tam).
 """
@@ -201,6 +201,7 @@ const OPTIONAL = __OPTIONAL__;                                 // mile widziane 
 const LANGS = ['en', 'es', 'pt', 'it', 'ja', 'zh', 'fr', 'de'];
 const u = p => new URL(p, BASE).href;
 const GAMES = new URL('gry/', BASE).pathname;                  // /gry/ — gry w apce (scripts/sync_games.sh)
+const DEMOS = new URL('eve-band-demo/', BASE).pathname;         // osobne demo (scope /eve-band-demo/); nie cache'ować
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);
@@ -275,9 +276,9 @@ self.addEventListener('fetch', e => {
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com')
     return e.respondWith(cacheFirst(e, FONTS, MAX_FONTS));
   if (url.origin !== self.location.origin) return;                              // inne domeny — bez zmian
-  if (url.pathname.startsWith(GAMES)) {                                         // gry mają własne SW (scope /gry/<gra>/)
+  if (url.pathname.startsWith(GAMES) || url.pathname.startsWith(DEMOS)) {       // gry i demo mają własne SW; strona ich nie cache'uje
     if (req.mode === 'navigate') e.respondWith(fetch(req).catch(async () => (await caches.match(offlineFor(url))) || Response.error()));
-    return;                                                                     // pliki gier: bez duplikatów w cache strony
+    return;
   }
   if (req.headers.has('range') || /\.(mp4|webm|mov|pdf)$/i.test(url.pathname)) return;   // filmy/PDF — sieć
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html'))

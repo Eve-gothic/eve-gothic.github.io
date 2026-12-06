@@ -9,6 +9,7 @@ const OPTIONAL = ["dla-tworcow/", "en/for-creators/", "es/for-creators/", "pt/fo
 const LANGS = ['en', 'es', 'pt', 'it', 'ja', 'zh', 'fr', 'de'];
 const u = p => new URL(p, BASE).href;
 const GAMES = new URL('gry/', BASE).pathname;                  // /gry/ — gry w apce (scripts/sync_games.sh)
+const DEMOS = new URL('eve-band-demo/', BASE).pathname;         // osobne demo (scope /eve-band-demo/); nie cache'ować
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);
@@ -83,9 +84,9 @@ self.addEventListener('fetch', e => {
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com')
     return e.respondWith(cacheFirst(e, FONTS, MAX_FONTS));
   if (url.origin !== self.location.origin) return;                              // inne domeny — bez zmian
-  if (url.pathname.startsWith(GAMES)) {                                         // gry mają własne SW (scope /gry/<gra>/)
+  if (url.pathname.startsWith(GAMES) || url.pathname.startsWith(DEMOS)) {       // gry i demo mają własne SW; strona ich nie cache'uje
     if (req.mode === 'navigate') e.respondWith(fetch(req).catch(async () => (await caches.match(offlineFor(url))) || Response.error()));
-    return;                                                                     // pliki gier: bez duplikatów w cache strony
+    return;
   }
   if (req.headers.has('range') || /\.(mp4|webm|mov|pdf)$/i.test(url.pathname)) return;   // filmy/PDF — sieć
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html'))
