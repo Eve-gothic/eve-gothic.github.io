@@ -23,8 +23,9 @@ def ad_banner(lang, r, href, kind):
             f'<span class="hads-tx"><b>{a["title"]}</b><span>{a["sub"]}</span></span>'
             f'<span class="hads-go">{a["cta"]} →</span></a></aside>')
 
-def ad_script(lang, r, href):
-    return f'<script src="{r}js/ads.js" data-lang="{lang}" data-url="{esc(href)}" defer></script>'
+def ad_script(lang, r, href, src=None):
+    """src = ścieżka skryptu (np. av('js/ads.js') z ?v=). Domyślnie js/ads.js."""
+    return f'<script src="{r}{src or "js/ads.js"}" data-lang="{lang}" data-url="{esc(href)}" defer></script>'
 
 ADS_JS = r'''/* Eve — reklama własna usługi (baner -> okienko, pasek po komiksie). GENEROWANY przez scripts/ads.py. */
 (function () {

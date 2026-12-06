@@ -13,7 +13,7 @@ from email.utils import format_datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from i18n import *
 from creators_i18n import CR   # podstrona „Dla twórców” (usługa)
-from pwa import pwa_head, build_pwa, TXT as PWA_TXT   # warstwa PWA (apka na telefon) — Gry
+from pwa import pwa_head, build_pwa, write_pwa_client, refresh_asset_vers, av, TXT as PWA_TXT   # warstwa PWA (apka na telefon) — Gry
 from ads import ad_banner, ad_script, build_ads_js   # reklama własna usługi (baner, okienko, pasek po komiksie)
 from hotline_i18n import UI as HLUI, LEGAL as HLLEGAL   # infolinia „Zadzwoń do Eve” (teksty w 9 językach)
 import content   # dane z panelu „Eve Admin”: content/gallery.json, content/posts/*.json, content/ads.json (docs/admin-data-format.md)
@@ -31,7 +31,7 @@ def theme_links(r):
     """Po głównym CSS: fonty motywu + css/themes/<motyw>.css (dla „magazyn” nic)."""
     if THEME == content.DEFAULT_THEME: return ''
     return (f'<link href="https://fonts.googleapis.com/css2?{THEME_FONTS[THEME]}&display=swap" rel="stylesheet">'
-            f'<link rel="stylesheet" href="{r}css/themes/{THEME}.css">')
+            f'<link rel="stylesheet" href="{r}{av("css/themes/"+THEME+".css")}">')
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # >>> JEDYNE miejsce z adresem strony (kanoniczny adres, hreflang, og:url, RSS, sitemap, przekierowanie z GH Pages).
@@ -305,7 +305,7 @@ def head(lang, path, title, desc, alts, og_img, og_type='website', extra='', gat
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">{pwa_head(r, lang)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts(lang)}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}css/eve.css">{theme_links(r)}</head>
+<link rel="stylesheet" href="{r}{av('css/eve.css')}">{theme_links(r)}</head>
 <body>'''
 
 def topbar(lang, path, alts, solid=False):
@@ -335,7 +335,7 @@ def head_gate(lang, path, title, desc, alts):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">{pwa_head(r, lang)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts(lang)}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}css/eve.css">{theme_links(r)}</head>
+<link rel="stylesheet" href="{r}{av('css/eve.css')}">{theme_links(r)}</head>
 <body>'''
 
 # Zewnętrzny link 18+ — TYLKO na stronach bramki, wstawiany przez JS po potwierdzeniu.
@@ -371,7 +371,7 @@ def footer(lang, path, blog=False, ads=True):
     note = f'<br><strong>{t["ai_note"]}</strong>' if blog else ''
     return f'''<footer><div><span class="mast">Eve.</span><br>© <span id="y">2026</span> Daniel Wodziński · Multiwersum Eve</div>
 {social(lang, 'foot')}<div style="max-width:52ch">{t['foot']}{note}<br><a href="{r}{path_blog(lang)}feed.xml">{t['rss']}</a> · <a href="{r}warianty/">{t['variants']}</a><br><a class="forcr" href="{r}{path_creators(lang)}" data-goatcounter-click="creators-footer">{CR[lang]['foot_link']}</a><span class="appbtns"><button type="button" class="fbtn" data-eve-install hidden data-goatcounter-click="pwa-footer-install">{PWA_TXT[lang]['install']}</button><button type="button" class="fbtn" data-eve-push hidden data-goatcounter-click="push-footer-on">{PWA_TXT[lang]['push_on']}</button></span></div></footer>
-<script src="{r}js/eve.js"></script>{ad_script(lang, r, r + path_creators(lang)) if ads else ''}{analytics()}</body></html>'''
+<script src="{r}{av('js/eve.js')}"></script>{ad_script(lang, r, r + path_creators(lang), src=av('js/ads.js')) if ads else ''}{analytics()}</body></html>'''
 
 SLOT = '<div class="slot" aria-hidden="true"></div>'   # puste miejsce (ukryte przez .slot:empty)
 # Baner reklamy własnej — najwyżej JEDEN na stronę (scripts/ads.py): dół strony głównej, koniec wpisu, koniec komiksu.
@@ -888,7 +888,7 @@ def linki_page(lang, posts, path=None):
         cv = p['cover'] and (p['cover'] + '-thumb' if os.path.exists(os.path.join(ROOT, f'assets/img/{p["cover"]}-thumb.webp')) else p['cover'])
         ph = f'<img src="{r}assets/img/{cv}.webp" alt="" width="56" height="56" loading="lazy">' if cv else '✦'
         links += btn(utm(r + path_post(lang, p['slug'])), p['title'], L['latest'], ph, cls=' feat', ev='latest-post')
-    links += btn(utm(r + path_hotline(lang)), HLUI[lang]['nav'], HLUI[lang]['kicker'], SVG_PHONE.replace('<svg ', '<svg width="22" height="22" '), ev='hotline')
+    links += btn(utm(r + path_hotline(lang)), HLUI[lang]['nav'], HLUI[lang]['kicker'], SVG_PHONE.replace('width="28" height="28"', 'width="22" height="22"'), ev='hotline')
     links += btn(utm(r + path_komiks(lang)), L['comic'], L['comic_sub'], '✎', ev='komiks')
     links += btn(utm(f'{BRAWLER}?lang={brawler_lang(lang)}'), L['brawler'], L['brawler_sub'], '✊\ufe0e', ev='brawler')
     links += btn(utm(f'{PENALTY}?lang={penalty_lang(lang)}'), L['penalty'], L['penalty_sub'], '⚽', ev='penalty')
@@ -911,7 +911,7 @@ def linki_page(lang, posts, path=None):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">{pwa_head(r, lang)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts(lang)}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}css/eve.css">{theme_links(r)}</head>
+<link rel="stylesheet" href="{r}{av('css/eve.css')}">{theme_links(r)}</head>
 <body class="linki">
 <main class="lbio">
 <nav class="llangs" aria-label="{esc(L['langs'])}">{langs}</nav>
@@ -946,7 +946,7 @@ HOTLINE_UPDATED = datetime.date(2026, 12, 6)             # data „ostatnia aktu
 # `extra` = opcjonalnie adres siedziby / numer firmy / VAT (jedno zdanie, po angielsku lub neutralnie, np. „Address: …”). Puste = pomijane.
 HOTLINE_LEGAL = dict(name='Daniel Wodziński', email=SERVICE_CONTACT_EMAIL, extra='')
 HOTLINE_PHOTO = 'assets/img/infolinia/eve-phone.webp'
-SVG_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>'
+SVG_PHONE = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>'
 def path_hotline(lang): return 'infolinia/' if lang == 'pl' else lang + '/call-eve/'
 def path_hl_terms(lang): return path_hotline(lang) + ('regulamin/' if lang == 'pl' else 'terms/')
 def path_hl_priv(lang): return path_hotline(lang) + ('prywatnosc/' if lang == 'pl' else 'privacy/')
@@ -1025,7 +1025,7 @@ def hotline_page(lang):
 <div style="height:30px"></div>
 </main>
 <script id="hl-cfg" type="application/json">{cfgjson}</script>
-<script type="module" src="{r}js/hotline.js"></script>
+<script type="module" src="{r}{av('js/hotline.js')}"></script>
 """ + footer(lang, path, ads=False)
     return out
 
@@ -1077,6 +1077,11 @@ def write(rel, content):
     open(p, 'w', encoding='utf-8').write(content)
 
 def main():
+    # js/ads.js i js/pwa.js przed HTML, żeby linki miały aktualne ?v=<hash> (6.12.2026, cache PWA).
+    build_ads_js(write)
+    write_pwa_client(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME)
+    extra = [f'css/themes/{THEME}.css'] if THEME != content.DEFAULT_THEME else []
+    refresh_asset_vers(ROOT, ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js'] + extra)
     posts, slugs = load_posts()
     # usuń wygenerowane strony wpisów, których już nie ma (bez ruszania blog/posts i blog/og)
     for l in LANGS:
@@ -1127,8 +1132,7 @@ def main():
     write('en/linki/index.html', linki_page('en', posts, 'en/linki/'))   # kopia EN (canonical -> /linki/)
     urls = [path_home(l) for l in LANGS] + [path_hotline(l) for l in LANGS] + [path_hl_terms(l) for l in LANGS] + [path_hl_priv(l) for l in LANGS] + [path_linki(l) for l in LINKI_ORDER] + [path_komiks(l) for l in COMIC_LANGS] + [path_komiks2(l) for l in COMIC_LANGS] + ([path_komiks3(l) for l in COMIC_LANGS] if COMIC3_PUBLISHED else []) + [path_sesja(l) for l in LANGS] + [path_session(l, x['slug']) for x in SESSIONS_PANEL for l in LANGS] + [path_creators(l) for l in LANGS] + [path_blog(l) for l in LANGS] + [path_post(l, p['slug']) for l in LANGS for p in posts[l]]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-    build_ads_js(write)   # js/ads.js (przed build_pwa — wchodzi do pamięci offline)
-    build_pwa(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME)   # manifest, sw.js, js/pwa.js, offline.html, ikony (po stronach — wersja cache z ich treści)
+    build_pwa(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME, client=False)   # tylko sw.js (js/pwa.js już na początku main; VERSION liczy też strony główne)
     print(f'OK: {sum(len(v) for v in posts.values())} wpisów ({", ".join(f"{l}:{len(posts[l])}" for l in LANGS)}), {len(urls)} stron.')
 
 if __name__ == '__main__':

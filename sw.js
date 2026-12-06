@@ -1,10 +1,10 @@
 /* Service worker strony Eve — GENEROWANY przez scripts/pwa.py (build.py). Nie edytuj ręcznie. */
-const VERSION = '9e859e084b';
+const VERSION = '7bed87cdd1';
 const SHELL = 'eve-shell-' + VERSION, PAGES = 'eve-pages-v1', IMGS = 'eve-img-v1', FONTS = 'eve-fonts-v1';
 const KEEP = [SHELL, PAGES, IMGS, FONTS];
 const MAX_PAGES = 60, MAX_IMGS = 150, MAX_FONTS = 40;
 const BASE = new URL('./', self.location).href;               // korzeń strony (scope)
-const REQUIRED = ["./", "en/", "es/", "pt/", "it/", "ja/", "zh/", "fr/", "de/", "offline.html", "en/offline.html", "es/offline.html", "pt/offline.html", "it/offline.html", "ja/offline.html", "zh/offline.html", "fr/offline.html", "de/offline.html", "css/eve.css", "js/eve.js", "js/pwa.js", "js/ads.js", "manifest.webmanifest", "assets/img/eve-avatar.webp", "assets/pwa/icon-192.png", "assets/pwa/icon-512.png", "assets/pwa/icon-maskable-512.png", "assets/pwa/apple-touch-icon.png", "assets/pwa/badge-96.png", "assets/pwa/badge-72.png"];                                 // app shell — musi się pobrać
+const REQUIRED = ["./", "en/", "es/", "pt/", "it/", "ja/", "zh/", "fr/", "de/", "offline.html", "en/offline.html", "es/offline.html", "pt/offline.html", "it/offline.html", "ja/offline.html", "zh/offline.html", "fr/offline.html", "de/offline.html", "css/eve.css?v=48d7672818", "js/eve.js?v=4766bfd771", "js/pwa.js?v=0664555e12", "js/ads.js?v=488a0876c1", "manifest.webmanifest", "assets/img/eve-avatar.webp", "assets/pwa/icon-192.png", "assets/pwa/icon-512.png", "assets/pwa/icon-maskable-512.png", "assets/pwa/apple-touch-icon.png", "assets/pwa/badge-96.png", "assets/pwa/badge-72.png"];                                 // app shell — musi się pobrać
 const OPTIONAL = ["dla-tworcow/", "en/for-creators/", "es/for-creators/", "pt/for-creators/", "it/for-creators/", "ja/for-creators/", "zh/for-creators/", "fr/for-creators/", "de/for-creators/", "linki/", "komiks/", "blog/"];                                 // mile widziane — 404 nie psuje instalacji
 const LANGS = ['en', 'es', 'pt', 'it', 'ja', 'zh', 'fr', 'de'];
 const u = p => new URL(p, BASE).href;
@@ -59,14 +59,20 @@ async function cacheFirst(e, name, max) {
   }
   return r;
 }
-async function staleWhileRevalidate(e) {
-  const hit = await caches.match(e.request);
-  const net = fetch(e.request).then(r => {
-    if (r && r.ok) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); }
+async function networkFirstShell(e) {
+  // css/js: najpierw sieć (cache: 'reload' omija też HTTP cache), przy braku sieci — cache.
+  // 6.12.2026: SWR serwował stary eve.css przy nowym HTML (karta infolinii w apce bez stylów).
+  try {
+    const r = await fetch(e.request, {cache: 'reload'});
+    if (r && r.ok) {
+      const copy = r.clone();
+      e.waitUntil(caches.open(SHELL).then(c => c.put(e.request, copy)));
+    }
     return r;
-  }).catch(() => hit);
-  if (hit) { e.waitUntil(net); return hit; }
-  return net;
+  } catch (_) {
+    return (await caches.match(e.request)) || (await caches.match(e.request, {ignoreSearch: true}))
+        || new Response('', {status: 503});
+  }
 }
 
 self.addEventListener('fetch', e => {
@@ -87,7 +93,7 @@ self.addEventListener('fetch', e => {
   if (req.destination === 'image' || /\.(webp|jpe?g|png|gif|svg|avif|ico)$/i.test(url.pathname))
     return e.respondWith(cacheFirst(e, IMGS, MAX_IMGS));
   if (/\.(css|js|webmanifest|woff2?|ttf)$/i.test(url.pathname))
-    return e.respondWith(staleWhileRevalidate(e));
+    return e.respondWith(networkFirstShell(e));
 });
 
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });

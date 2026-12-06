@@ -54,7 +54,7 @@ def pwa_head(r, lang):
             f'<link rel="icon" type="image/png" sizes="192x192" href="{r}{PWA_DIR}icon-192.png">'
             '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eve">'
-            f'<script src="{r}js/pwa.js" data-lang="{lang}" defer></script>')
+            f'<script src="{r}{av("js/pwa.js")}" data-lang="{lang}" defer></script>')
 
 # ---------- ikony ----------
 def _badge_font_path():
@@ -166,9 +166,29 @@ h1{{font:italic 400 2rem "Playfair Display",Georgia,serif;color:{GOLD2};margin:0
 def _h(ROOT, rels):
     h = hashlib.sha256()
     for rel in rels:
-        p = os.path.join(ROOT, rel)
+        p = os.path.join(ROOT, rel.split('?', 1)[0])
         if os.path.isfile(p): h.update(open(p, 'rb').read())
     return h.hexdigest()[:10]
+
+# Hash pliku do cache-busting (?v=) w linkach CSS/JS. Uzupełniane przez refresh_asset_vers() przed zapisem HTML.
+# 6.12.2026: apka PWA pokazywała nowy HTML karty infolinii ze starym eve.css (SWR w SW).
+ASSET_V = {}
+def refresh_asset_vers(ROOT, rels=None):
+    """Policz skróty plików CSS/JS (wywołaj po zapisaniu js/ads.js i js/pwa.js, przed stronami HTML)."""
+    rels = rels or ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js']
+    ASSET_V.clear()
+    for rel in rels:
+        p = os.path.join(ROOT, rel)
+        if os.path.isfile(p):
+            ASSET_V[rel] = hashlib.sha256(open(p, 'rb').read()).hexdigest()[:10]
+def av(rel):
+    """Ścieżka z ?v=<hash>, albo bez zmian gdy plik nieznany."""
+    return f'{rel}?v={ASSET_V[rel]}' if rel in ASSET_V else rel
+def asset_ver(ROOT, rel):
+    """Jak av(), ale liczy hash z dysku (do listy REQUIRED w sw.js)."""
+    p = os.path.join(ROOT, rel.split('?', 1)[0])
+    if not os.path.isfile(p): return rel
+    return f"{rel.split('?', 1)[0]}?v={hashlib.sha256(open(p, 'rb').read()).hexdigest()[:10]}"
 
 SW_TEMPLATE = r'''/* Service worker strony Eve — GENEROWANY przez scripts/pwa.py (build.py). Nie edytuj ręcznie. */
 const VERSION = '__VERSION__';
@@ -231,14 +251,20 @@ async function cacheFirst(e, name, max) {
   }
   return r;
 }
-async function staleWhileRevalidate(e) {
-  const hit = await caches.match(e.request);
-  const net = fetch(e.request).then(r => {
-    if (r && r.ok) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); }
+async function networkFirstShell(e) {
+  // css/js: najpierw sieć (cache: 'reload' omija też HTTP cache), przy braku sieci — cache.
+  // 6.12.2026: SWR serwował stary eve.css przy nowym HTML (karta infolinii w apce bez stylów).
+  try {
+    const r = await fetch(e.request, {cache: 'reload'});
+    if (r && r.ok) {
+      const copy = r.clone();
+      e.waitUntil(caches.open(SHELL).then(c => c.put(e.request, copy)));
+    }
     return r;
-  }).catch(() => hit);
-  if (hit) { e.waitUntil(net); return hit; }
-  return net;
+  } catch (_) {
+    return (await caches.match(e.request)) || (await caches.match(e.request, {ignoreSearch: true}))
+        || new Response('', {status: 503});
+  }
 }
 
 self.addEventListener('fetch', e => {
@@ -259,7 +285,7 @@ self.addEventListener('fetch', e => {
   if (req.destination === 'image' || /\.(webp|jpe?g|png|gif|svg|avif|ico)$/i.test(url.pathname))
     return e.respondWith(cacheFirst(e, IMGS, MAX_IMGS));
   if (/\.(css|js|webmanifest|woff2?|ttf)$/i.test(url.pathname))
-    return e.respondWith(staleWhileRevalidate(e));
+    return e.respondWith(networkFirstShell(e));
 });
 
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
@@ -476,16 +502,24 @@ PWA_JS = r'''/* Apka Eve (PWA): rejestracja service workera + przycisk instalacj
 })();
 '''
 
-def build_pwa(ROOT, write, theme=None):
-    """Generuje pliki PWA. write(rel, content) — funkcja zapisu z build.py."""
+def write_pwa_client(ROOT, write, theme=None):
+    """Ikony, offline, js/pwa.js, manifest — PRZED stronami HTML, żeby linki mogły mieć ?v=hash."""
     make_icons(ROOT)
     for l in LANGS: write(pre(l) + 'offline.html', offline_page(l))
     js_txt = {l: {k: TXT[l][k] for k in ('install', 'sub', 'ios_t', 'ios', 'close', 'push_t', 'push', 'push_on', 'push_ok')} for l in LANGS}
     write('js/pwa.js', PWA_JS.replace('__TXT__', json.dumps(js_txt, ensure_ascii=False)).replace('__PUSH__', json.dumps(push_cfg())))
     write('manifest.webmanifest', manifest(ROOT))
+
+def build_pwa(ROOT, write, theme=None, client=True):
+    """Generuje pliki PWA. write(rel, content) — funkcja zapisu z build.py.
+    client=False: tylko sw.js (gdy js/pwa.js i ikony zapisano wcześniej przez write_pwa_client)."""
+    if client:
+        write_pwa_client(ROOT, write, theme)
     icons = [PWA_DIR + f for f in ('icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'badge-96.png', 'badge-72.png')]
+    css_js = [asset_ver(ROOT, 'css/eve.css')] + ([asset_ver(ROOT, f'css/themes/{theme}.css')] if theme else []) \
+             + [asset_ver(ROOT, x) for x in ('js/eve.js', 'js/pwa.js', 'js/ads.js')]
     required = ['./'] + [pre(l) for l in LANGS if l != 'pl'] + [pre(l) + 'offline.html' for l in LANGS] \
-               + ['css/eve.css'] + ([f'css/themes/{theme}.css'] if theme else []) + ['js/eve.js', 'js/pwa.js', 'js/ads.js', 'manifest.webmanifest', ICON_SRC] + icons
+               + css_js + ['manifest.webmanifest', ICON_SRC] + icons
     optional = [path_creators(l) for l in LANGS] + ['linki/', 'komiks/', 'blog/']
     ver = _h(ROOT, [r for r in required if not r.endswith('/')] + [pre(l) + 'index.html' for l in LANGS])
     write('sw.js', SW_TEMPLATE.replace('__VERSION__', ver).replace('__REQUIRED__', json.dumps(required)).replace('__OPTIONAL__', json.dumps(optional)).replace('__PUSH__', json.dumps(push_cfg())))
