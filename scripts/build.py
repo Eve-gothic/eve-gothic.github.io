@@ -64,8 +64,10 @@ SVG_IG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" foc
 def social(lang, cls=''):
     lbl = T[lang]['follow_btn']
     return (f'<div class="social {cls}"><span class="social-l">{lbl}</span>'
+            f'<div class="sbtns">'
             f'<a class="sbtn" href="{FB}" target="_blank" rel="noopener" aria-label="{lbl} — Facebook">{SVG_FB}<span>Facebook</span></a>'
-            f'<a class="sbtn" href="{IG}" target="_blank" rel="noopener" aria-label="{lbl} — Instagram">{SVG_IG}<span>Instagram</span></a></div>')
+            f'<a class="sbtn" href="{IG}" target="_blank" rel="noopener" aria-label="{lbl} — Instagram">{SVG_IG}<span>Instagram</span></a>'
+            f'</div></div>')
 # Blok „Obserwuj Eve” na końcu wpisów, komiksów i sesji — część szablonu (nowe wpisy/sesje dostają go automatycznie).
 # kind = rodzaj strony (post|komiks|komiks2|sesja) -> utm_campaign i nazwa zdarzenia GoatCounter: follow-<kind>-instagram|facebook
 def follow_block(lang, kind):
