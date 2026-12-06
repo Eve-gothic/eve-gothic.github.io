@@ -934,9 +934,9 @@ def json_str(s):
 # ── Infolinia głosowa „Zadzwoń do Eve” (6.12.2026) — telefon na ekranie, cennik, regulamin, polityka prywatności ──
 # >>> JEDYNE miejsce z linkami płatności i cenami. Po przełączeniu Stripe na live podmień 3 adresy `link` (bez „test_” w ścieżce), uruchom build.py.
 HOTLINE_PACKS = [
-    dict(min=5,  price=3.49, link='https://buy.stripe.com/test_eVq7sN2MO5LTakVcBs67S00'),   # sandbox
-    dict(min=10, price=5.99, link='https://buy.stripe.com/test_9B65kF5Z04HPfFf59067S01'),   # sandbox
-    dict(min=20, price=9.99, link='https://buy.stripe.com/test_6oU8wRgDEfmteBbgRI67S02'),   # sandbox (zweryfikowany w Stripe 6.12: plink_1UjPftR3KFgfZwn2XYs0CDE8)
+    dict(min=5,  price=3.49, link='https://buy.stripe.com/6oU9AV3QsgWJ9972Nj0co00'),   # live
+    dict(min=10, price=5.99, link='https://buy.stripe.com/00w9AV0Egayl70Z73z0co01'),   # live
+    dict(min=20, price=9.99, link='https://buy.stripe.com/6oU4gB0Eg5e10CBgE90co02'),   # live
 ]
 HOTLINE_CUR = '£'
 HOTLINE_API = 'https://eve-gothic-voice.pages.dev'      # Worker eve-voice (Gry): /eve-voice.js, /status, /session
