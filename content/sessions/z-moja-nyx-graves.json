@@ -1,7 +1,7 @@
 {
  "slug": "z-moja-nyx-graves",
  "title": {
-  "pl": "Z moją Nyx Graves 🖤🖤🖤",
+  "pl": "Sesja z Nyx Graves 🖤🖤🖤",
   "en": "With my Nyx Graves 🖤🖤🖤",
   "es": "Con mi Nyx Graves 🖤🖤🖤",
   "pt": "Com a minha Nyx Graves 🖤🖤🖤",
@@ -12,7 +12,7 @@
   "de": "Mit meiner Nyx Graves 🖤🖤🖤"
  },
  "lead": {
-  "pl": "Z moją kochaną Duszyczką. Uwielbiam Cię! [https://www.instagram.com/nyx.graves/]",
+  "pl": "Dziękuję. Uwielbiam Cię! [https://www.instagram.com/nyx.graves/]",
   "en": "With my beloved little soul. I adore you! [https://www.instagram.com/nyx.graves/]",
   "es": "Con mi querida almita. ¡Te adoro! [https://www.instagram.com/nyx.graves/]",
   "pt": "Com a minha querida alminha. Eu te adoro! [https://www.instagram.com/nyx.graves/]",
@@ -82,7 +82,6 @@
   }
  ],
  "added": "2026-12-01",
- "hidden": false,
  "source": "panel",
  "_auto": {
   "title": {
@@ -95,7 +94,7 @@
    "fr": "bccc235c9d437798",
    "de": "9ce15d1395d2d9f7",
    "from": "pl",
-   "src": "eb1e54eee82486ba"
+   "src": "65db54de3a87c6bb"
   },
   "lead": {
    "en": "2abead2981d9ec8d",
@@ -107,7 +106,7 @@
    "fr": "e45163b6ed7340d7",
    "de": "3db6281a54769239",
    "from": "pl",
-   "src": "491295cd736afdc2"
+   "src": "b0df1318c31a3cda"
   },
   "photos": {}
  }
