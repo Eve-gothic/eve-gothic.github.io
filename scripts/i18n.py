@@ -38,7 +38,7 @@ def fmt_date(d, lang):
 
 # Galeria (rozkładówka + „Nowa sesja”: zdjęcia, podpisy, alt we wszystkich językach) jest w content/gallery.json
 # — edytuje ją panel „Eve Admin”; format: docs/admin-data-format.md
-VIDEOS = ['kiss', 'flirt', 'leave', 'suknie', 'selfie', 'plaza', 'koronka', 'buziaki']
+VIDEOS = ['kiss', 'flirt', 'leave', 'suknie', 'koronka', 'buziaki']
 
 T = {
 'pl': dict(
@@ -69,7 +69,7 @@ T = {
   traits=['czarny bob','brązowe oczy i ostry eyeliner','septum i dwa kolczyki pod wargą','złote koła w uszach','czarny choker'],
   about_alt='Eve w golfie czyta książkę w bibliotece przy świecach',
   gal_h='Galeria', zoom='Powiększ', videos_h='Filmiki', frame='Kadr',
-  video_titles=['Buziak na powitanie','Znad okularów','Nie, nie, nie!','Pięć sukienek, zero wyjść','Selfie w czerwieni','Jeden kolor na wakacje','Gotycka koronka','Buziaki dla Was'],
+  video_titles=['Buziak na powitanie', 'Znad okularów', 'Nie, nie, nie!', 'Pięć sukienek, zero wyjść', 'Gotycka koronka', 'Buziaki dla Was'],
   video_hint='Krótkie, ciche scenki z gier. Najedź lub dotknij, by odtworzyć.', novideo='Twoja przeglądarka nie obsługuje wideo.',
   games_h='Gry', available='Dostępna teraz',
   cafe_desc='Prowadź kawiarnię razem z Eve — parz kawę, obsługuj gości i rozwijaj lokal.',
@@ -116,7 +116,7 @@ T = {
   traits=['black bob','brown eyes and sharp eyeliner','septum and two piercings below the lip','gold hoop earrings','black choker'],
   about_alt='Eve in a turtleneck reading a book in a candlelit library',
   gal_h='Gallery', zoom='Enlarge', videos_h='Clips', frame='Frame',
-  video_titles=['A hello kiss','Over the sunglasses','No, no, no!','Five outfits, still not leaving','Red selfie','I packed one colour','Gothic lace','Kisses for you'],
+  video_titles=['A hello kiss', 'Over the sunglasses', 'No, no, no!', 'Five outfits, still not leaving', 'Gothic lace', 'Kisses for you'],
   video_hint='Short, silent scenes from the games. Hover or tap to play.', novideo='Your browser does not support video.',
   games_h='Games', available='Available now',
   cafe_desc='Run a café with Eve — brew coffee, serve guests and grow the place.',
@@ -163,7 +163,7 @@ T = {
   traits=['melena bob negra','ojos marrones y delineado marcado','septum y dos piercings bajo el labio','aros dorados','gargantilla negra'],
   about_alt='Eve con jersey de cuello alto leyendo un libro en una biblioteca a la luz de las velas',
   gal_h='Galería', zoom='Ampliar', videos_h='Vídeos', frame='Toma',
-  video_titles=['Un beso de bienvenida','Por encima de las gafas','¡No, no, no!','Cinco vestidos, cero salidas','Selfie en rojo','Un solo color en la maleta','Encaje gótico','Besos para vosotros'],
+  video_titles=['Un beso de bienvenida', 'Por encima de las gafas', '¡No, no, no!', 'Cinco vestidos, cero salidas', 'Encaje gótico', 'Besos para vosotros'],
   video_hint='Escenas breves y sin sonido de los juegos. Pasa el cursor o toca para reproducir.', novideo='Tu navegador no admite vídeo.',
   games_h='Juegos', available='Disponible ahora',
   cafe_desc='Lleva una cafetería con Eve: prepara café, atiende a los clientes y haz crecer el local.',
@@ -210,7 +210,7 @@ T = {
   traits=['chanel preto','olhos castanhos e delineado marcado','septo e dois piercings abaixo do lábio','argolas douradas','gargantilha preta'],
   about_alt='Eve de gola alta lendo um livro numa biblioteca à luz de velas',
   gal_h='Galeria', zoom='Ampliar', videos_h='Vídeos', frame='Cena',
-  video_titles=['Um beijo de oi','Por cima dos óculos','Não, não, não!','Cinco vestidos, zero saídas','Selfie de vermelho','Uma só cor na mala','Renda gótica','Beijinhos para vocês'],
+  video_titles=['Um beijo de oi', 'Por cima dos óculos', 'Não, não, não!', 'Cinco vestidos, zero saídas', 'Renda gótica', 'Beijinhos para vocês'],
   video_hint='Cenas curtas e sem som dos jogos. Passe o mouse ou toque para reproduzir.', novideo='Seu navegador não suporta vídeo.',
   games_h='Jogos', available='Disponível agora',
   cafe_desc='Administre um café com a Eve — prepare cafés, atenda os clientes e faça o lugar crescer.',
@@ -307,7 +307,7 @@ T['it'] = dict(
   traits=['caschetto nero','occhi castani ed eyeliner deciso','septum e due piercing sotto il labbro','cerchi d’oro alle orecchie','choker nero'],
   about_alt='Eve con un dolcevita legge un libro in una biblioteca a lume di candela',
   gal_h='Galleria', zoom='Ingrandisci', videos_h='Video', frame='Scena',
-  video_titles=['Un bacio per salutarti','Da sopra gli occhiali','No, no, no!','Cinque vestiti, zero uscite','Selfie in rosso','Un solo colore in valigia','Pizzo gotico','Baci per voi'],
+  video_titles=['Un bacio per salutarti', 'Da sopra gli occhiali', 'No, no, no!', 'Cinque vestiti, zero uscite', 'Pizzo gotico', 'Baci per voi'],
   video_hint='Brevi scene mute dai giochi. Passa il mouse o tocca per avviarle.', novideo='Il tuo browser non supporta i video.',
   games_h='Giochi', available='Disponibile ora',
   cafe_desc='Gestisci un caffè insieme a Eve: prepara il caffè, servi i clienti e fai crescere il locale.',
@@ -354,7 +354,7 @@ T['ja'] = dict(
   traits=['黒のボブ','ブラウンの瞳とシャープなアイライン','セプタムと下唇の下のふたつのピアス','金のフープピアス','黒のチョーカー'],
   about_alt='キャンドルの灯る図書館で、タートルネック姿で本を読むEve',
   gal_h='ギャラリー', zoom='拡大', videos_h='動画', frame='カット',
-  video_titles=['あいさつのキス','サングラス越しに','ダメダメダメ！','ドレス5着、外出ゼロ','赤の自撮り','旅は一色で','ゴシックレース','みんなにキス'],
+  video_titles=['あいさつのキス', 'サングラス越しに', 'ダメダメダメ！', 'ドレス5着、外出ゼロ', 'ゴシックレース', 'みんなにキス'],
   video_hint='ゲームからの短い無音シーン。カーソルを合わせるか、タップで再生します。', novideo='お使いのブラウザは動画に対応していません。',
   games_h='ゲーム', available='プレイ可能',
   cafe_desc='Eveと一緒にカフェを経営しよう。コーヒーを淹れて、お客さんをもてなし、お店を大きくしていこう。',
@@ -401,7 +401,7 @@ T['zh'] = dict(
   traits=['黑色波波头','棕色眼睛与利落眼线','鼻中隔环和下唇下方的两颗唇钉','金色大圈耳环','黑色颈链'],
   about_alt='Eve 穿着高领毛衣，在烛光映照的图书馆里读书',
   gal_h='图集', zoom='放大', videos_h='短片', frame='镜头',
-  video_titles=['见面先亲一下','从墨镜上方看你','不不不！','五条裙子，零次出门','红色自拍','行李箱里只有一种颜色','哥特蕾丝','送你们的飞吻'],
+  video_titles=['见面先亲一下', '从墨镜上方看你', '不不不！', '五条裙子，零次出门', '哥特蕾丝', '送你们的飞吻'],
   video_hint='来自游戏的无声小片段。鼠标悬停或轻触即可播放。', novideo='你的浏览器不支持视频播放。',
   games_h='游戏', available='现已上线',
   cafe_desc='和 Eve 一起经营咖啡馆：煮咖啡、招待客人，把小店越做越大。',
@@ -564,7 +564,7 @@ T['fr'].update(
   traits=['bob noir','yeux marron et eye-liner affûté','septum et deux piercings sous la lèvre','créoles dorées aux oreilles','ras-de-cou noir'],
   about_alt='Eve en col roulé, un livre à la main, dans une bibliothèque éclairée aux bougies',
   gal_h='Galerie', zoom='Agrandir', videos_h='Clips', frame='Image',
-  video_titles=['Un bisou de bienvenue','Par-dessus les lunettes','Non, non, non !','Cinq tenues, toujours pas partie','Selfie en rouge','Une seule couleur dans la valise','Dentelle gothique','Des bisous pour toi'],
+  video_titles=['Un bisou de bienvenue', 'Par-dessus les lunettes', 'Non, non, non !', 'Cinq tenues, toujours pas partie', 'Dentelle gothique', 'Des bisous pour toi'],
   video_hint='Courtes scènes muettes tirées des jeux. Survole ou touche pour lancer.', novideo='Ton navigateur ne prend pas en charge la vidéo.',
   games_h='Jeux', available='Disponible maintenant',
   cafe_desc='Tiens un café avec Eve : prépare les boissons, sers les clients et fais grandir le lieu.',
@@ -597,7 +597,7 @@ T['de'].update(
   traits=['schwarzer Bob','braune Augen und scharfer Eyeliner','Septum und zwei Piercings unter der Lippe','goldene Creolen','schwarzer Choker'],
   about_alt='Eve im Rollkragenpullover liest in einer Bibliothek bei Kerzenlicht ein Buch',
   gal_h='Galerie', zoom='Vergrößern', videos_h='Clips', frame='Bild',
-  video_titles=['Ein Begrüßungskuss','Über die Sonnenbrille hinweg','Nein, nein, nein!','Fünf Outfits, immer noch nicht weg','Selfie in Rot','Ich habe nur eine Farbe eingepackt','Gotische Spitze','Küsschen für dich'],
+  video_titles=['Ein Begrüßungskuss', 'Über die Sonnenbrille hinweg', 'Nein, nein, nein!', 'Fünf Outfits, immer noch nicht weg', 'Gotische Spitze', 'Küsschen für dich'],
   video_hint='Kurze, stumme Szenen aus den Spielen. Zum Abspielen mit der Maus darüberfahren oder antippen.', novideo='Dein Browser unterstützt keine Videos.',
   games_h='Spiele', available='Jetzt verfügbar',
   cafe_desc='Führe mit Eve ein Café: Kaffee brühen, Gäste bedienen und den Laden ausbauen.',
