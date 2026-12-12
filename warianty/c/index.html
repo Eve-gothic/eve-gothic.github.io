@@ -57,7 +57,7 @@ h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2.2rem,4
 .vid video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:#eee}
 .vid h3{font-weight:500;font-size:1rem;padding:12px 6px 4px;display:flex;justify-content:space-between}
 .vid h3 span{color:var(--mut);font-weight:400;font-size:.85rem}
-.games{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.games{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:18px}
 .game{border-radius:28px;padding:28px;background:var(--peach)}
 .game.t{background:var(--lav);display:flex;flex-direction:column}
 .game h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:2rem;margin:10px 0 6px}
@@ -87,7 +87,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="btns"><a class="btn" href="#gry">Zagraj za darmo →</a><a class="btn o" href="#galeria">Galeria</a></div></div>
  <div class="hero-art"><div class="blob"></div><div class="main"><img src="../../assets/img/eve-park.webp" alt="Eve z kawą w jesiennym parku" fetchpriority="high"></div>
   <div class="mini"><img src="../../assets/img/eve-usmiech-thumb.webp" alt="Uśmiechnięta Eve"></div>
-  <div class="chip"><b>2 gry</b>12 zdjęć · 3 filmiki</div></div>
+  <div class="chip"><b>1 gra</b>12 zdjęć · 3 filmiki</div></div>
 </section>
 <div class="slot" aria-hidden="true"></div>
 <section id="o-eve" class="sec"><div class="sh"><div><span class="n">01 — O Eve</span><h2>Kim jest Eve?</h2></div></div>
@@ -111,9 +111,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="slot" aria-hidden="true"></div>
 <section id="gry" class="sec"><div class="sh"><div><span class="n">04 — Gry</span><h2>Zagraj z Eve</h2></div><p>Darmowe gry HTML5 z multiwersum Eve — prosto w przeglądarce.</p></div>
  <div class="games">
-  <article class="game"><span class="tag live">Dostępna</span><h3>Eve's Café</h3><p>Prowadź kawiarnię razem z Eve — parz kawę, obsługuj gości i rozwijaj lokal.</p>
-   <div class="embed" data-embed="https://wodzu2207.github.io/eve-cafe/"><img src="../../assets/img/eve-barista-thumb.webp" alt="" class="embed-bg"><button class="btn" data-play>▶ Uruchom grę tutaj</button></div>
-   <a class="btn" href="https://wodzu2207.github.io/eve-cafe/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></article>
   <article class="game t"><span class="tag live">Dostępna</span><h3>Eve — tamagotchi</h3><p>Opiekuj się Eve, rozmawiaj z nią i odkrywaj jej humory. Gra na telefon i w przeglądarce — dla wszystkich.</p>
    <div class="embed phone" data-embed="https://wodzu2207.github.io/eve-game-public/" data-title="Gra Eve — tamagotchi"><img src="../../assets/img/eve-gracz-thumb.webp" alt="" class="embed-bg"><button class="btn" data-play>▶ Uruchom grę tutaj</button></div>
    <a class="btn" style="align-self:flex-start" href="https://wodzu2207.github.io/eve-game-public/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></article>

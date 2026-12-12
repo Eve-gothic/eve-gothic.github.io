@@ -70,7 +70,7 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:400}
 .reel video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
 .reel article:nth-child(2) video{aspect-ratio:4/5}
 .reel h3{font-size:1.3rem;font-style:italic;margin-top:12px}
-.games{display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,5vw,70px)}
+.games{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:clamp(30px,5vw,70px)}
 .game{border-top:1px solid var(--gold);padding-top:24px}
 .game h3{font-size:2.4rem;font-style:italic;margin:6px 0 10px}
 .game p{color:#e2d4c3}
@@ -137,9 +137,6 @@ footer .mast{font-family:"Playfair Display";font-style:italic;font-size:2.4rem;c
 <section id="gry" class="sec">
  <div class="head"><span class="no">IV</span><h2>Gry</h2></div>
  <div class="games">
-  <article class="game"><span class="sc">Dostępna teraz</span><h3>Eve's Café</h3><p>Prowadź kawiarnię razem z Eve — parz kawę, obsługuj gości i rozwijaj lokal.</p>
-   <div class="embed" data-embed="https://wodzu2207.github.io/eve-cafe/"><img src="../../assets/img/eve-barista-thumb.webp" alt="" class="embed-bg"><button class="cta" data-play>▶ Uruchom grę tutaj</button></div>
-   <p class="small">Gra się nie wyświetla? <a href="https://wodzu2207.github.io/eve-cafe/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></p></article>
   <aside class="aside game"><img loading="lazy" src="../../assets/img/eve-gracz.webp" alt="Eve w bluzie z kapturem gra na konsoli">
    <span class="sc">Dostępna teraz</span><h3>Eve — tamagotchi</h3><p>Opiekuj się Eve, rozmawiaj z nią i odkrywaj jej humory. Gra na telefon i w przeglądarce — dla wszystkich.</p><div class="embed phone" data-embed="https://wodzu2207.github.io/eve-game-public/" data-title="Gra Eve — tamagotchi"><img src="../../assets/img/eve-gracz-thumb.webp" alt="" class="embed-bg"><button class="cta" data-play>▶ Uruchom grę tutaj</button></div><p class="small">Gra się nie wyświetla? <a href="https://wodzu2207.github.io/eve-game-public/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></p></aside>
  </div></section>

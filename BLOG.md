@@ -142,4 +142,4 @@ pozostałe strony mają tylko mały link „18+” w stopce, prowadzący do bram
 - **Bramka 18+** — usunięta 5.11.2026, nie przywracać.
 - Gry obsługują tylko `?lang=pl|en|es|pt`; strony it/ja/zh/fr/de linkują do wersji angielskiej (`game_lang()` w `scripts/i18n.py`; fr/de celowo bez zmian — decyzja Daniela 22.11.2026).
 - **Komiksy nie mają wersji fr/de** (decyzja Daniela 22.11.2026): w fr/de menu, strona główna, /linki/ i „Dla twórców” linkują do wersji angielskiej (`CL()`/`COMIC_LANGS` w `scripts/build.py`), a stron `/fr/komiks/…` i `/de/komiks/…` nie ma.
-- Gry osadzone/linkowane zostają na swoich adresach (`wodzu2207.github.io/eve-cafe/`, `wodzu2207.github.io/eve-game-public/`).
+- Gry osadzone/linkowane zostają na swoich adresach (`wodzu2207.github.io/eve-game-public/`; Eve's Café usunięta ze strony 12.12.2026 — decyzja Daniela).

@@ -424,3 +424,6 @@ dialog.hadm[open]{animation:hadm-in .25s ease-out}
 @media(prefers-reduced-motion:reduce){.hl-phone *,.hl-teaser *{animation:none!important}}
 :lang(ja) .hl-name,:lang(zh) .hl-name,:lang(ja) .hl-pack .mins,:lang(zh) .hl-pack .mins{font-family:"Playfair Display",var(--cjk-serif),serif}
 :lang(ja) .hl-steps p,:lang(zh) .hl-steps p,:lang(ja) .hl-notes li,:lang(zh) .hl-notes li{line-height:1.75}
+
+/* --- gry pionowe: po usunięciu Eve's Café (12.12.2026) została jedna gra — wyśrodkowana, bez pustej kolumny --- */
+.games{grid-template-columns:minmax(0,560px);justify-content:center}

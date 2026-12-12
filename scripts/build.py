@@ -39,7 +39,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = os.environ.get('EVE_SITE', 'https://eve-gothic.github.io').rstrip('/') + '/'
 SITE_HOST = SITE.split('://', 1)[1].rstrip('/')
 # Stare repo woDzu2207/eve-strona (wodzu2207.github.io/eve-strona/) zawiera już tylko strony-przekierowania na SITE.
-CAFE = 'https://wodzu2207.github.io/eve-cafe/'
 BRAWLER = '/gry/brawler/'   # „Eve vs The Suits” (satyra, ?lang=pl|en — brawler_lang())
 PENALTY = '/gry/karne/'   # „Eve: Królowa Karnych” / Penalty Queen (?lang=pl|en|es|pt|it|ja|zh — penalty_lang())
 TAMA = 'https://wodzu2207.github.io/eve-game-public/'   # TYLKO wersja publiczna (dla wszystkich)
@@ -413,7 +412,7 @@ def home(lang, posts):
     reel += ''.join(f'<article>{vid(n)}<h3>{vt}</h3><span class="sc">{t["frame"]} {npanel + i + 1:02d}</span></article>' for i, (n, vt) in enumerate(zip(VIDEOS, t['video_titles'])))
     traits = ''.join(f'<li>{x}</li>' for x in t['traits'])
     newtab = lambda u: f'<a class="cta fill" href="{u}" target="_blank" rel="noopener">{t["newtab"]}</a>'
-    cafe, tama = f'{CAFE}?lang={game_lang(lang)}', f'{TAMA}?lang={game_lang(lang)}'   # gry obsługują ?lang=pl|en|es|pt (+it; reszta -> en)
+    tama = f'{TAMA}?lang={game_lang(lang)}'   # gry obsługują ?lang=pl|en|es|pt (+it; reszta -> en)
     brawler = esc(f'{BRAWLER}?lang={brawler_lang(lang)}&utm_source=site&utm_medium=games&utm_campaign=brawler')
     penalty = esc(f'{PENALTY}?lang={penalty_lang(lang)}&utm_source=site&utm_medium=games&utm_campaign=penalty')
     gbar = lambda u: f'<p class="small gnote">{t["notshowing"]}</p><div class="gbar">{newtab(u)}<button class="cta" type="button" data-fs>{t["fs"]}</button></div>'
@@ -459,10 +458,6 @@ def home(lang, posts):
  <div class="head"><span class="no">IV</span><h2>{t['games_h']}</h2></div>
  <p class="small" style="margin:-30px 0 40px;max-width:60ch">{t['games_lead']}</p>
  <div class="games">
-  <article class="game" id="eve-cafe"><span class="sc">{t['available']}</span><h3>Eve's Café</h3><p>{t['cafe_desc']}</p><p class="small gsave">{t['gsave']}</p>
-   <!-- Gra pionowa (Phaser, 720 px szer., Scale.FIT): okno 9:16 -->
-   <div class="embed tall" data-embed="{cafe}" data-title="Eve's Café"><img src="{img('barista')}" alt="" class="embed-bg"><button class="cta" data-play>{t['run']}</button></div>
-   {gbar(cafe)}</article>
   <article class="game" id="eve-tamagotchi"><span class="sc">{t['available']}</span><h3>{t['tama_title']}</h3><p>{t['tama_desc']}</p><p class="small gsave">{t['gsave']}</p>
    <div class="embed tall" data-embed="{tama}" data-title="{t['tama_title']}"><img src="{img('gracz')}" alt="" class="embed-bg"><button class="cta" data-play>{t['run']}</button></div>
    {gbar(tama)}</article>
@@ -894,7 +889,6 @@ def linki_page(lang, posts, path=None):
     links += btn(utm(r + path_komiks(lang)), L['comic'], L['comic_sub'], '✎', ev='komiks')
     links += btn(utm(f'{BRAWLER}?lang={brawler_lang(lang)}'), L['brawler'], L['brawler_sub'], '✊\ufe0e', ev='brawler')
     links += btn(utm(f'{PENALTY}?lang={penalty_lang(lang)}'), L['penalty'], L['penalty_sub'], '⚽', ev='penalty')
-    links += btn(utm(f'{CAFE}?lang={game_lang(lang)}'), L['cafe'], L['cafe_sub'], '☕', ev='cafe')
     links += btn(utm(f'{TAMA}?lang={game_lang(lang)}'), L['tama'], L['tama_sub'], '♡', ev='tamagotchi')
     links += btn(utm(r + path_home(lang) + '#galeria'), L['gallery'], L['gallery_sub'], '◐', ev='galeria')
     links += btn(utm(r + path_blog(lang)), L['blog'], L['blog_sub'], '✦', ev='blog')

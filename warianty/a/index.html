@@ -60,7 +60,7 @@ h2 span{color:var(--mag);text-shadow:0 0 18px var(--mag)}
 .vid video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
 .vid h3{font-size:.85rem;padding:14px;color:var(--cy)}
 .vid h3::before{content:"▶ ";color:var(--mag)}
-.games{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.games{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:22px}
 .panel{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,43,214,.06),rgba(0,240,255,.04));padding:22px;position:relative}
 .panel h3{font-size:1.4rem;margin:8px 0}.panel p{color:var(--mut)}
 .badge{font-family:Orbitron;font-size:.7rem;letter-spacing:.25em;color:#3dff9a;text-shadow:0 0 8px #3dff9a}
@@ -115,9 +115,6 @@ footer .logo{display:block;font-size:2rem;margin-bottom:10px}
 <div class="slot" aria-hidden="true"></div>
 <section id="gry" class="sec"><p class="k">// PLAYER ONE</p><h2><span>Gry</span></h2><p class="sub">Darmowe gry HTML5 z multiwersum Eve. Eve już trzyma pada — dołączysz?</p>
  <div class="games">
-  <article class="panel"><span class="badge">● DOSTĘPNA</span><h3>Eve's Café</h3><p>Prowadź kawiarnię razem z Eve — parz kawę, obsługuj gości i rozwijaj lokal.</p>
-   <div class="embed" data-embed="https://wodzu2207.github.io/eve-cafe/"><img src="../../assets/img/eve-barista-thumb.webp" alt="" class="embed-bg"><button class="btn" data-play>▶ Uruchom grę tutaj</button></div>
-   <p class="small"><a class="btn cy" href="https://wodzu2207.github.io/eve-cafe/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></p></article>
   <div class="side">
    <div class="gamer"><img loading="lazy" src="../../assets/img/eve-gracz.webp" alt="Eve w bluzie z kapturem gra na konsoli"><span>READY PLAYER EVE</span></div>
    <article class="panel"><span class="badge">● DOSTĘPNA</span><h3>Eve — tamagotchi</h3><p>Opiekuj się Eve, rozmawiaj z nią i odkrywaj jej humory. Gra na telefon i w przeglądarce — dla wszystkich.</p><div class="embed phone" data-embed="https://wodzu2207.github.io/eve-game-public/" data-title="Gra Eve — tamagotchi"><img src="../../assets/img/eve-gracz-thumb.webp" alt="" class="embed-bg"><button class="btn" data-play>▶ Uruchom grę tutaj</button></div><p class="small"><a class="btn cy" href="https://wodzu2207.github.io/eve-game-public/" target="_blank" rel="noopener">Zagraj w nowej karcie ↗</a></p></article>
