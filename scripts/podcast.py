@@ -12,7 +12,8 @@ import os, re, html
 
 LANGS = ['pl', 'en', 'es', 'pt', 'it', 'ja', 'zh', 'fr', 'de']
 MARK = '<!-- eve-podcast-styled v1 -->'
-PHOTO = 'assets/img/eve-mikrofon.webp'
+PHOTO = 'assets/img/eve-podcast-mic.webp'   # 14.12.2026: nowe zdjęcie od Daniela (1024x1280)
+PHOTO_THUMB = 'assets/img/eve-podcast-mic-thumb.webp'
 PHOTO_ALT = {'pl': 'Eve przy mikrofonie', 'en': 'Eve at the microphone', 'es': 'Eve frente al micrófono', 'pt': 'Eve ao microfone', 'it': 'Eve al microfono', 'ja': 'マイクの前のEve', 'zh': 'Eve 站在麦克风前', 'fr': 'Eve au micro', 'de': 'Eve am Mikrofon'}
 SRC_DIR = 'content/podcast'
 AUDIO_DIR = 'assets/podcast'   # lokalne kopie odcinków (muse.ai blokuje odtwarzanie na innych stronach: Cross-Origin-Resource-Policy: same-origin)
@@ -178,7 +179,7 @@ def render(B, l, d, og_img):
         out += f'\n<main class="wrap pc">{d.get("main") or ""}</main>\n' + B.footer(l, path)
         return out
     h1 = d.get('h1') or 'Podcast<span>.</span>'
-    photo = f'<div class="pc-photo"><img src="{r}{PHOTO}" alt="{html.escape(PHOTO_ALT[l])}" width="1197" height="1600" fetchpriority="high"><span class="pc-badge" aria-hidden="true">{SVG_MIC}</span></div>'
+    photo = f'<div class="pc-photo"><img src="{r}{PHOTO}" alt="{html.escape(PHOTO_ALT[l])}" width="1024" height="1280" fetchpriority="high"><span class="pc-badge" aria-hidden="true">{SVG_MIC}</span></div>'
     note = f'<p class="small pc-note">{d["note"]}</p>' if d.get('note') else ''
     out += f'''
 <main class="wrap pc">
@@ -196,7 +197,7 @@ def render(B, l, d, og_img):
         desc = ''.join(f'<p class="pc-desc">{p}</p>' for p in e['desc'])
         players = ''.join(_player(a, l, B.ROOT, r) for a in e['audios'])
         art = (f'<div class="pc-ep-art pc-cover" aria-hidden="true"><img loading="lazy" src="{r}{e["cover"]}" alt="" width="1200" height="1200"></div>' if e.get('cover')
-               else f'<div class="pc-ep-art" aria-hidden="true"><img loading="lazy" src="{r}{PHOTO}" alt="" width="1197" height="1600"></div>')
+               else f'<div class="pc-ep-art" aria-hidden="true"><img loading="lazy" src="{r}{PHOTO}" alt="" width="1024" height="1280"></div>')
         cta = f'<p class="pc-cta"><a class="cta" href="{html.escape(e["cta"][0])}">{e["cta"][1]}</a></p>' if e.get('cta') else ''
         out += f'''<section class="pc-ep{' latest' if i == 0 else ''}"{idattr}>
  {art}
@@ -229,6 +230,6 @@ def home_card(B, l, d, r):
     lt = latest_title(d)
     ep = f'<span class="pc-card-ep"><b>{U["latest"]}:</b> {html.escape(lt)}</span>' if lt else ''
     return (f'<a class="hl-teaser pc-card" href="{r}{path_podcast(l)}" data-goatcounter-click="podcast-card">'
-            f'<span class="av"><img src="{r}{latest_cover(d) or 'assets/img/eve-mikrofon-thumb.webp'}" alt="" width="92" height="92" loading="lazy"><i>{SVG_PLAY}</i></span>'
+            f'<span class="av"><img src="{r}{latest_cover(d) or PHOTO_THUMB}" alt="" width="92" height="92" loading="lazy"><i>{SVG_PLAY}</i></span>'
             f'<span><span class="sc">{d.get("kicker") or "Podcast"}</span><h3>{U["nav"]}</h3><p>{U["card_p"]}</p>{ep}</span>'
             f'<span class="cta fill">▶ {U["listen"]}</span></a>')
