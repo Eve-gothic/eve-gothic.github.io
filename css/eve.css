@@ -443,6 +443,7 @@ dialog.hadm[open]{animation:hadm-in .25s ease-out}
 .pc-ep::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,163,91,.15);pointer-events:none}
 .pc-ep-art{overflow:hidden;outline:1px solid rgba(201,163,91,.6);outline-offset:6px}
 .pc-ep-art img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%}
+.pc-ep-art.pc-cover img{object-position:50% 50%}
 .pc-ep-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
 .pc-date{font-family:Inter,system-ui,sans-serif;font-size:.72rem;letter-spacing:.18em;color:var(--mut)}
 .pc-ep h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-style:italic;line-height:1.12;margin:10px 0 14px}

@@ -1137,7 +1137,7 @@ def main():
         pass  # bramka 18+ usunięta na prośbę Daniela (5.11.2026)   # bramka 18+ — celowo NIE w sitemap.xml
     for l in PODCAST:   # podcast: strony Muse w szablonie strony Eve (treść z content/podcast/<lang>.html)
         og = f'og/podcast-{l}.jpg'
-        og_image(os.path.join(ROOT, og), podcast.PHOTO, podcast._txt(PODCAST[l].get('kicker')) or 'Podcast', podcast.UI[l]['bio_sub'], lang=l)
+        og_image(os.path.join(ROOT, og), podcast.latest_cover(PODCAST[l]) or podcast.PHOTO, podcast._txt(PODCAST[l].get('kicker')) or 'Podcast', podcast.UI[l]['bio_sub'], lang=l)
         write(podcast.path_podcast(l) + 'index.html', podcast.render(sys.modules[__name__], l, PODCAST[l], og))
     build_sessions(write)   # /sesje/<slug>/ (czern + content/sessions/*.json) w 9 językach + OG
     write('en/linki/index.html', linki_page('en', posts, 'en/linki/'))   # kopia EN (canonical -> /linki/)

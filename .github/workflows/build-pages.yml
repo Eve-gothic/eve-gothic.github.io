@@ -1,9 +1,10 @@
-# Budowanie i publikacja strony Eve przez GitHub Actions (dla panelu „Eve Admin”: Worker commituje tylko content/ + assets/img/uploads/).
-# Format danych: docs/admin-data-format.md
+# Budowanie i publikacja strony Eve przez GitHub Actions — każdy push na main (boty, panel „Eve Admin”, podcast Muse)
+# jest budowany przez scripts/build.py i publikowany. Format danych panelu: docs/admin-data-format.md,
+# podcast Muse: docs/muse-podcast-instrukcja.md (Muse commituje content/podcast/<lang>.html + assets/podcast/covers/).
 #
-# STAN: przygotowane, publikacja WYŁĄCZONA. Dopóki repo nie ma zmiennej EVE_ACTIONS_DEPLOY=true, workflow tylko buduje
-# i sprawdza, czy build w CI daje dokładnie te same pliki co w repo (job „build”). Strona nadal idzie ze starego
-# trybu GitHub Pages „Deploy from a branch” (main, /).
+# STAN (14.12.2026, decyzja Daniela): publikacja WŁĄCZONA — Pages Source = GitHub Actions, zmienna EVE_ACTIONS_DEPLOY=true.
+# Job „build” buduje, porównuje z repo (różnice są normalne po commicie Muse/panelu: build dorabia strony) i pakuje stronę;
+# job „deploy” publikuje paczkę. Nowe odcinki z muse.ai są w CI pobierane i kodowane (ffmpeg) do assets/podcast/ w paczce.
 #
 # Włączenie (dopiero gdy job „build” jest zielony i pokazuje „IDENTYCZNE”):
 #   1) Settings → Pages → Build and deployment → Source: „GitHub Actions”
@@ -35,7 +36,8 @@ jobs:
       - name: Narzędzia i fonty CJK
         run: |
           apt-get update -qq
-          apt-get install -y -qq --no-install-recommends git fonts-noto-cjk libraqm0 zstd >/dev/null
+          apt-get install -y -qq --no-install-recommends git ca-certificates ffmpeg fonts-noto-cjk libraqm0 zstd >/dev/null
+          ffmpeg -version | head -1   # podcast: nowe odcinki z muse.ai -> 64 kb/s mono (scripts/podcast.py), ta sama wersja co na skrzynce botów
           pip install -q pillow==13.0.0
           python3 -c "from PIL import features as f; print('jpg', f.version('jpg'), 'webp', f.version('webp'), 'freetype', f.version('freetype2'), 'raqm', f.version('raqm'))"
       - uses: actions/checkout@v4
@@ -47,7 +49,14 @@ jobs:
       - name: Sprawdzenie danych z panelu (content/*.json)
         run: python3 scripts/content.py || echo "::warning::Błędne wpisy w content/ zostały pominięte — szczegóły powyżej"
       - name: Build (scripts/build.py)
-        run: python3 scripts/build.py
+        run: |
+          rc=0; python3 scripts/build.py > /tmp/build.log 2>&1 || rc=$?
+          cat /tmp/build.log
+          if grep -q "podcast: nowe źródło od Muse" /tmp/build.log; then echo "::notice::Podcast: Muse nadpisał stronę podcastu — wzięta jako nowe źródło i przerobiona na wygląd strony"; fi
+          if grep -q "podcast: pobrano odcinek" /tmp/build.log; then echo "::notice::Podcast: pobrano nowe odcinki z muse.ai do assets/podcast/"; fi
+          if grep -q "podcast: nie udało się pobrać" /tmp/build.log; then echo "::warning::Podcast: nie udało się pobrać odcinka z muse.ai — odtwarzacz dostał adres Muse (może nie grać). Szczegóły w logu builda."; fi
+          if grep -q "podcast: UWAGA" /tmp/build.log; then echo "::warning::Podcast: brak pliku okładki — szczegóły w logu builda."; fi
+          exit $rc
       - name: Porównanie z repo
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"

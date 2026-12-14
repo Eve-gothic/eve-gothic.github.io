@@ -71,12 +71,13 @@ def load(ROOT, l):
         small = re.findall(r'<p class="small"[^>]*>(.*?)</p>', head, re.S)
         d['lead'] = next((p for p in ps if p not in small), '')
         d['note'] = small[0] if small else ''
-    secs = re.findall(r'<section class="sec"[^>]*>(.*?)</section>', main, re.S)
+    secs = re.findall(r'<section\b([^>]*\bclass="sec"[^>]*)>(.*?)</section>', main, re.S)
     eps, sub = [], None
-    for sec in secs:
+    for attrs, sec in secs:
         if '<audio' in sec:
             audios = re.findall(r'<audio\b[^>]*>.*?</audio>', sec, re.S)
             e = dict(label=_get(r'<span class="sc">(.*?)</span>', sec), title=_get(r'<h2[^>]*>(.*?)</h2>', sec), audios=audios)
+            e['cover'] = find_cover(ROOT, attrs, audios)
             ps = re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>', sec, re.S)
             e['desc'] = [p for p in ps if '<audio' not in p and 'class="cta' not in p and not re.fullmatch(r'\s*\d{4}-\d\d-\d\d[^<]*', p)]
             e['date'] = _get(r'<p class="small"[^>]*>\s*(\d{4}-\d\d-\d\d[^<]*)</p>', sec)
@@ -95,6 +96,32 @@ def load(ROOT, l):
     d['episodes'], d['sub'] = eps, sub
     d['ok'] = bool(head and eps and all(not e['extra'] for e in eps))
     return d
+
+COVER_DIR = 'assets/podcast/covers'   # okładki odcinków (opcjonalne) — instrukcja dla Muse: docs/muse-podcast-instrukcja.md
+COVER_EXT = ('.webp', '.jpg', '.jpeg', '.png')
+
+def find_cover(ROOT, attrs, audios):
+    """Okładka odcinka (opcjonalna): atrybut data-cover="assets/podcast/covers/<nazwa>.webp" na <section class="sec">,
+    a bez niego plik assets/podcast/covers/ep-<id>.(webp|jpg|jpeg|png) o nazwie pliku MP3 odcinka. Brak pliku = zdjęcie Eve przy mikrofonie."""
+    v = _get(r'\bdata-cover="([^"]+)"', attrs or '')
+    if v:
+        v = html.unescape(v).strip()
+        if v.startswith('https://eve-gothic.github.io/'): v = v[len('https://eve-gothic.github.io/'):]
+        v = v.lstrip('/')
+        if v.startswith(COVER_DIR + '/') and '..' not in v and v.lower().endswith(COVER_EXT) and os.path.isfile(os.path.join(ROOT, v)):
+            return v
+        print('podcast: UWAGA — brak okładki', v, '(musi leżeć w', COVER_DIR + '/, .webp/.jpg/.png); zostaje zdjęcie Eve')
+    for a in audios:
+        m = re.search(r'/(ep-[A-Za-z0-9-]+)\.mp3', a)
+        if m:
+            for ext in COVER_EXT:
+                f = COVER_DIR + '/' + m.group(1) + ext
+                if os.path.isfile(os.path.join(ROOT, f)): return f
+    return None
+
+def latest_cover(d):
+    eps = d.get('episodes') or []
+    return eps[0].get('cover') if eps else None
 
 SVG_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>'
 SVG_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>'
@@ -168,9 +195,11 @@ def render(B, l, d, og_img):
         date = f'<span class="pc-date">{e["date"].strip()}</span>' if e.get('date') else ''
         desc = ''.join(f'<p class="pc-desc">{p}</p>' for p in e['desc'])
         players = ''.join(_player(a, l, B.ROOT, r) for a in e['audios'])
+        art = (f'<div class="pc-ep-art pc-cover" aria-hidden="true"><img loading="lazy" src="{r}{e["cover"]}" alt="" width="1200" height="1200"></div>' if e.get('cover')
+               else f'<div class="pc-ep-art" aria-hidden="true"><img loading="lazy" src="{r}{PHOTO}" alt="" width="1197" height="1600"></div>')
         cta = f'<p class="pc-cta"><a class="cta" href="{html.escape(e["cta"][0])}">{e["cta"][1]}</a></p>' if e.get('cta') else ''
         out += f'''<section class="pc-ep{' latest' if i == 0 else ''}"{idattr}>
- <div class="pc-ep-art" aria-hidden="true"><img loading="lazy" src="{r}{PHOTO}" alt="" width="1197" height="1600"></div>
+ {art}
  <div class="pc-ep-body"><div class="pc-ep-meta"><span class="sc">{label}</span>{date}</div>
   <h2>{e["title"] or ""}</h2>{desc}
   {players}{cta}</div>
@@ -200,6 +229,6 @@ def home_card(B, l, d, r):
     lt = latest_title(d)
     ep = f'<span class="pc-card-ep"><b>{U["latest"]}:</b> {html.escape(lt)}</span>' if lt else ''
     return (f'<a class="hl-teaser pc-card" href="{r}{path_podcast(l)}" data-goatcounter-click="podcast-card">'
-            f'<span class="av"><img src="{r}assets/img/eve-mikrofon-thumb.webp" alt="" width="92" height="92" loading="lazy"><i>{SVG_PLAY}</i></span>'
+            f'<span class="av"><img src="{r}{latest_cover(d) or 'assets/img/eve-mikrofon-thumb.webp'}" alt="" width="92" height="92" loading="lazy"><i>{SVG_PLAY}</i></span>'
             f'<span><span class="sc">{d.get("kicker") or "Podcast"}</span><h3>{U["nav"]}</h3><p>{U["card_p"]}</p>{ep}</span>'
             f'<span class="cta fill">▶ {U["listen"]}</span></a>')
