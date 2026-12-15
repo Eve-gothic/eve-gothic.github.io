@@ -5,10 +5,10 @@
 <link>https://eve-gothic.github.io/en/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/en/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>en</language>
-<description>Eve's podcast: every Tuesday and Friday Muse and Eve go deeper into the latest post from Eve's blog — films, games, books, comics and alternative culture, properly researched.</description>
+<description>Eve's podcast: every Tuesday and Friday Muse and Eve go deeper into the latest post from Eve's blog — films, games, books, comics and alternative culture, properly researched. The voices in this podcast are AI-generated.</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Eve's podcast: every Tuesday and Friday Muse and Eve go deeper into the latest post from Eve's blog — films, games, books, comics and alternative culture, properly researched.</itunes:summary>
+<itunes:summary>Eve's podcast: every Tuesday and Friday Muse and Eve go deeper into the latest post from Eve's blog — films, games, books, comics and alternative culture, properly researched. The voices in this podcast are AI-generated.</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
@@ -16,7 +16,7 @@
 <itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
 <item>
 <title>Subtitles Are Winning: The Golden Globes Fall for World Cinema</title>
-<description>Muse and Eve go deeper into Eve's blog post on the 2027 Golden Globes, where non-English-language films took four of six Best Drama slots: the four films, the reformed voters, the subtitle data, and what it means for the Oscars.</description>
+<description>Muse and Eve go deeper into Eve's blog post on the 2027 Golden Globes, where non-English-language films took four of six Best Drama slots: the four films, the reformed voters, the subtitle data, and what it means for the Oscars. The voices in this podcast are AI-generated.</description>
 <pubDate>Mon, 14 Dec 2026 19:36:34 +0000</pubDate>
 <enclosure url="https://muse.ai/podcasts/media/651097658083257/0ed42937-cb83-49cf-bc76-ffdfbfe0906e/ep-463c2127-5e69-4a37-aa1b-42db5bea9739.mp3" length="11232510" type="audio/mpeg"/>
 <guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/0ed42937-cb83-49cf-bc76-ffdfbfe0906e/ep-463c2127-5e69-4a37-aa1b-42db5bea9739.mp3</guid>

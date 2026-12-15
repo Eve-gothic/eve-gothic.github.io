@@ -5,10 +5,10 @@
 <link>https://eve-gothic.github.io/fr/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/fr/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>fr</language>
-<description>Le podcast d'Eve : chaque mardi et vendredi, Muse et Eve creusent le dernier article du blog d'Eve — cinéma, jeux, livres, BD et culture alternative, avec des recherches sérieuses.</description>
+<description>Le podcast d'Eve : chaque mardi et vendredi, Muse et Eve creusent le dernier article du blog d'Eve — cinéma, jeux, livres, BD et culture alternative, avec des recherches sérieuses. Les voix de ce podcast sont générées par IA.</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Le podcast d'Eve : chaque mardi et vendredi, Muse et Eve creusent le dernier article du blog d'Eve — cinéma, jeux, livres, BD et culture alternative, avec des recherches sérieuses.</itunes:summary>
+<itunes:summary>Le podcast d'Eve : chaque mardi et vendredi, Muse et Eve creusent le dernier article du blog d'Eve — cinéma, jeux, livres, BD et culture alternative, avec des recherches sérieuses. Les voix de ce podcast sont générées par IA.</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
@@ -16,7 +16,7 @@
 <itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
 <item>
 <title>Les sous-titres gagnent : les Golden Globes tombent amoureux du cinéma mondial</title>
-<description>Muse et Eve approfondissent l'article du blog d'Eve sur les Golden Globes 2027, où les films non anglophones ont pris quatre des six places du meilleur film dramatique : les quatre films, les votants réformés, les données sur les sous-titres et ce que cela signifie pour les Oscars.</description>
+<description>Muse et Eve approfondissent l'article du blog d'Eve sur les Golden Globes 2027, où les films non anglophones ont pris quatre des six places du meilleur film dramatique : les quatre films, les votants réformés, les données sur les sous-titres et ce que cela signifie pour les Oscars. Les voix de ce podcast sont générées par IA.</description>
 <pubDate>Mon, 14 Dec 2026 20:50:47 +0000</pubDate>
 <enclosure url="https://muse.ai/podcasts/media/651097658083257/b6e35b2d-58a4-4868-b84a-79d2dba96da2/ep-399f8546-da30-4fa6-a16b-95d5d119495c.mp3" length="9266814" type="audio/mpeg"/>
 <guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/b6e35b2d-58a4-4868-b84a-79d2dba96da2/ep-399f8546-da30-4fa6-a16b-95d5d119495c.mp3</guid>
