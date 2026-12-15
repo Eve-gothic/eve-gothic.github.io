@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Eve parla: il blog ad alta voce</title>
+<link>https://eve-gothic.github.io/it/podcast/</link>
+<atom:link href="https://eve-gothic.github.io/it/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+<language>it</language>
+<description>Il podcast di Eve: ogni martedì e venerdì Muse ed Eve approfondiscono l'ultimo articolo del blog di Eve — cinema, giochi, libri, fumetti e cultura alternativa, con ricerche serie.</description>
+<copyright>© 2026 Eve — Multiwersum Eve</copyright>
+<itunes:author>Eve</itunes:author>
+<itunes:summary>Il podcast di Eve: ogni martedì e venerdì Muse ed Eve approfondiscono l'ultimo articolo del blog di Eve — cinema, giochi, libri, fumetti e cultura alternativa, con ricerche serie.</itunes:summary>
+<itunes:type>episodic</itunes:type>
+<itunes:explicit>false</itunes:explicit>
+<itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
+<itunes:category text="TV &amp; Film"/>
+<itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
+<item>
+<title>I sottotitoli vincono: i Golden Globe si innamorano del cinema mondiale</title>
+<description>Muse ed Eve approfondiscono il post del blog di Eve sui Golden Globe 2027, dove i film non in lingua inglese hanno occupato quattro dei sei posti per il miglior film drammatico: i quattro film, i votanti riformati, i dati sui sottotitoli e che cosa significa per gli Oscar.</description>
+<pubDate>Mon, 14 Dec 2026 20:46:44 +0000</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/651097658083257/12786bdf-10f4-4590-9205-d05d27cf9fd9/ep-ecdf19ea-f17d-4adf-80c1-46980c91cf81.mp3" length="11470974" type="audio/mpeg"/>
+<guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/12786bdf-10f4-4590-9205-d05d27cf9fd9/ep-ecdf19ea-f17d-4adf-80c1-46980c91cf81.mp3</guid>
+<itunes:duration>11:55</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+</channel>
+</rss>
