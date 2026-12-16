@@ -59,6 +59,8 @@ def utm(url):
 
 FB = 'https://www.facebook.com/profile.php?id=61590647888748'
 IG = 'https://www.instagram.com/eve.ai.digital.legacy/'
+X = 'https://x.com/EveGothicAI'
+SVG_X = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>'
 SVG_FB = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>'
 SVG_IG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>'
 def social(lang, cls=''):
@@ -67,6 +69,7 @@ def social(lang, cls=''):
             f'<div class="sbtns">'
             f'<a class="sbtn" href="{FB}" target="_blank" rel="noopener" aria-label="{lbl} — Facebook">{SVG_FB}<span>Facebook</span></a>'
             f'<a class="sbtn" href="{IG}" target="_blank" rel="noopener" aria-label="{lbl} — Instagram">{SVG_IG}<span>Instagram</span></a>'
+            f'<a class="sbtn" href="{X}" target="_blank" rel="noopener" aria-label="{lbl} — X">{SVG_X}<span>X</span></a>'
             f'</div></div>')
 # Blok „Obserwuj Eve” na końcu wpisów, komiksów i sesji — część szablonu (nowe wpisy/sesje dostają go automatycznie).
 # kind = rodzaj strony (post|komiks|komiks2|sesja) -> utm_campaign i nazwa zdarzenia GoatCounter: follow-<kind>-instagram|facebook
@@ -77,7 +80,7 @@ def follow_block(lang, kind):
                                       f'data-goatcounter-title="{name} — follow block ({kind}, {lang})" aria-label="{esc(t["follow_btn"])} — {name}">{svg}<span>{name}</span></a>')
     return (f'<aside class="fblock" aria-label="{esc(t["follow_btn"])}"><span class="sc">{t["follow_btn"]}</span>'
             f'<p class="fline">{t["follow_line"]}</p><div class="fbtns">'
-            + btn(IG, SVG_IG, 'Instagram', 'instagram') + btn(FB, SVG_FB, 'Facebook', 'facebook')
+            + btn(IG, SVG_IG, 'Instagram', 'instagram') + btn(FB, SVG_FB, 'Facebook', 'facebook') + btn(X, SVG_X, 'X', 'x')
             + '</div></aside>')
 
 FONTS = 'family=Playfair+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@500'
@@ -399,7 +402,7 @@ def home(lang, posts):
     alts = {l: path_home(l) for l in LANGS}
     img = lambda n, full=False: f'{A}img/eve-{n}{"" if full else "-thumb"}.webp'
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
-          '{"@type":"Organization","@id":"' + SITE + '#org","name":"Eve","url":"' + SITE + '","logo":"' + SITE + 'assets/img/eve-avatar.webp","sameAs":["' + FB + '","' + IG + '"]},'
+          '{"@type":"Organization","@id":"' + SITE + '#org","name":"Eve","url":"' + SITE + '","logo":"' + SITE + 'assets/img/eve-avatar.webp","sameAs":["' + FB + '","' + IG + '","' + X + '"]},'
           '{"@type":"WebSite","@id":"' + SITE + '#website","name":"Eve","url":"' + SITE + '","inLanguage":"' + HTML_LANG[lang] + '","description":' + json_str(t['desc']) + ',"publisher":{"@id":"' + SITE + '#org"}}]}</script>')
     out = head(lang, path, t['title'], t['desc'], alts, f'og/home-{lang}.jpg', extra=ld)
     figs = ''
@@ -515,7 +518,7 @@ def post_page(p, slugs):
     lang = p['lang']; t = T[lang]; path = path_post(lang, p['slug']); r = root_for(path)
     alts = {l: path_post(l, p['slug']) for l in LANGS if p['slug'] in slugs[l]}
     extra = f'<meta property="article:published_time" content="{p["date"].isoformat()}"><meta property="article:section" content="{CATEGORIES[p["category"]][lang]}">'
-    extra += f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json_str(p['title'])},"datePublished":"{p['date'].isoformat()}","inLanguage":"{HTML_LANG[lang]}","image":"{SITE}{og_name(p['slug'], lang)}","author":{{"@type":"Person","name":"Eve (AI)","sameAs":["{FB}","{IG}"]}},"description":{json_str(p['excerpt'])}}}</script>'''
+    extra += f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json_str(p['title'])},"datePublished":"{p['date'].isoformat()}","inLanguage":"{HTML_LANG[lang]}","image":"{SITE}{og_name(p['slug'], lang)}","author":{{"@type":"Person","name":"Eve (AI)","sameAs":["{FB}","{IG}","{X}"]}},"description":{json_str(p['excerpt'])}}}</script>'''
     out = head(lang, path, f"{p['title']} — {t['blog_h']}", p['excerpt'], alts, og_name(p['slug'], lang), 'article', extra)
     cover = f'<figure class="pcover"><img src="{r}assets/img/{p["cover"]}.webp" alt="Eve"></figure>' if p['cover'] else ''
     out += topbar(lang, path, alts, solid=True) + f'''
@@ -541,7 +544,7 @@ def komiks_page(lang):
     t = T[lang]; path = path_komiks(lang); r = root_for(path)
     alts = {l: path_komiks(l) for l in COMIC_LANGS}
     og = f'og/komiks-{lang}.jpg'
-    extra = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ComicStory","name":"Main Character","inLanguage":"{HTML_LANG[lang]}","url":"{SITE}{path}","image":"{SITE}{og}","description":{json_str(t['komiks_desc'])},"author":{{"@type":"Person","name":"Eve (AI)","sameAs":["{FB}","{IG}"]}}}}</script>'''
+    extra = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ComicStory","name":"Main Character","inLanguage":"{HTML_LANG[lang]}","url":"{SITE}{path}","image":"{SITE}{og}","description":{json_str(t['komiks_desc'])},"author":{{"@type":"Person","name":"Eve (AI)","sameAs":["{FB}","{IG}","{X}"]}}}}</script>'''
     out = head(lang, path, f"{t['komiks_title']} — Eve", t['komiks_desc'], alts, og, 'website', extra)
     pages = ''
     for n in range(1, KOMIKS_N + 1):
@@ -778,7 +781,7 @@ def komiks3_page(lang):
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ComicStory",'
         '"name":"Eve vs The Suits","inLanguage":"' + HTML_LANG[lang] + '","url":"' + SITE + path +
         '","image":"' + SITE + og + '","description":' + json_str(K['desc']) +
-        ',"author":{"@type":"Person","name":"Eve (AI)","sameAs":["' + FB + '","' + IG + '"]}}</script>'
+        ',"author":{"@type":"Person","name":"Eve (AI)","sameAs":["' + FB + '","' + IG + '","' + X + '"]}}</script>'
     )
     out = head(lang, path, K['title'], K['desc'], alts, og, 'website', extra)
     pages = ''
@@ -831,7 +834,7 @@ def creators_page(lang):
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":' + json_str(C['h1']) +
           ',"serviceType":' + json_str(C['title']) + ',"description":' + json_str(C['desc']) + ',"url":"' + SITE + path + '","inLanguage":"' + HTML_LANG[lang] +
           '","areaServed":"Worldwide","audience":{"@type":"Audience","audienceType":"Influencers and online creators"},'
-          '"provider":{"@type":"Organization","@id":"' + SITE + '#org","name":"Eve","url":"' + SITE + '","sameAs":["' + FB + '","' + IG + '"]},'
+          '"provider":{"@type":"Organization","@id":"' + SITE + '#org","name":"Eve","url":"' + SITE + '","sameAs":["' + FB + '","' + IG + '","' + X + '"]},'
           '"hasOfferCatalog":{"@type":"OfferCatalog","name":' + json_str(C['feat_h']) + ',"itemListElement":[' +
           ','.join('{"@type":"Offer","itemOffered":{"@type":"Service","name":' + json_str(a) + '}}' for a, _ in C['feats']) + ']}}</script>')
     out = head(lang, path, C['title'], C['desc'], alts, og, 'website', ld)
@@ -909,7 +912,7 @@ def linki_page(lang, posts, path=None):
 <meta property="og:title" content="{esc(L['title'])}"><meta property="og:description" content="{esc(L['desc'])}"><meta property="og:url" content="{SITE}{canon}">
 <meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(L['title'])}"><meta name="twitter:description" content="{esc(L['desc'])}"><meta name="twitter:image" content="{SITE}{og}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfilePage","url":"{SITE}{canon}","inLanguage":"{HTML_LANG[lang]}","mainEntity":{{"@type":"Person","name":"Eve (AI)","description":{json_str(L['bio'])},"image":"{SITE}assets/img/eve-avatar.webp","sameAs":["{FB}","{IG}"]}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfilePage","url":"{SITE}{canon}","inLanguage":"{HTML_LANG[lang]}","mainEntity":{{"@type":"Person","name":"Eve (AI)","description":{json_str(L['bio'])},"image":"{SITE}assets/img/eve-avatar.webp","sameAs":["{FB}","{IG}","{X}"]}}}}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">{pwa_head(r, lang)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts(lang)}&display=swap" rel="stylesheet">
