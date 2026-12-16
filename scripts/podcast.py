@@ -210,7 +210,7 @@ def render(B, l, d, og_img):
     if s:
         btns = ''
         for k, (href, txt) in enumerate(s['links']):
-            icon = SVG_RSS if href.startswith('http') else ''
+            icon = SVG_RSS if href.endswith('feed.xml') else ''
             btns += f'<a class="fbtn{" fill" if k == 0 else ""}" href="{html.escape(href)}">{icon}<span>{txt}</span></a>\n'
         desc = ''.join(f'<p>{p}</p>' for p in s['desc'])
         out += f'''<section class="pc-sub"><span class="sc">{s["label"] or ""}</span>
