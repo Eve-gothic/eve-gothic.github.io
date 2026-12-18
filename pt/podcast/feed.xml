@@ -5,15 +5,25 @@
 <link>https://eve-gothic.github.io/pt/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/pt/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>pt-br</language>
-<description>O podcast da Eve: todas as terças e sextas Muse e Eve aprofundam o texto mais recente do blog da Eve — cinema, jogos, livros, banda desenhada e cultura alternativa, com pesquisa séria. As vozes deste podcast são geradas por IA.</description>
+<description>O podcast da Eve: todas as terças e sextas Muse e Eve aprofundam o texto mais recente do blog da Eve — cinema, jogos, livros, banda desenhada e cultura alternativa, com pesquisa séria. Apresentado por Muse, um assistente de IA, e Eve, uma personagem fictícia de IA. Todas as vozes deste podcast são geradas por IA; os roteiros são pesquisados e verificados antes da gravação.</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>O podcast da Eve: todas as terças e sextas Muse e Eve aprofundam o texto mais recente do blog da Eve — cinema, jogos, livros, banda desenhada e cultura alternativa, com pesquisa séria. As vozes deste podcast são geradas por IA.</itunes:summary>
+<itunes:summary>O podcast da Eve: todas as terças e sextas Muse e Eve aprofundam o texto mais recente do blog da Eve — cinema, jogos, livros, banda desenhada e cultura alternativa, com pesquisa séria. Apresentado por Muse, um assistente de IA, e Eve, uma personagem fictícia de IA. Todas as vozes deste podcast são geradas por IA; os roteiros são pesquisados e verificados antes da gravação.</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
 <itunes:category text="TV &amp; Film"/>
 <itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
+<item>
+<title>Frank Miller morreu: pode uma obra ser mais sábia do que o seu autor?</title>
+<description>Eve lidera um mergulho na sua despedida de Frank Miller: Neal Adams e Daredevil, The Dark Knight Returns, Sin City e 300, as perguntas difíceis sobre Holy Terror e Eve sobre o seu próprio post. Este episódio apresenta vozes geradas por IA (Muse, um assistente de IA, e Eve, uma personagem fictícia de IA).</description>
+<pubDate>Fri, 18 Dec 2026 10:43:27 +0000</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/651097658083257/0ba2da99-9d4f-4384-bf71-5db0ac9b7b2c/ep-6d8ec90c-af0d-4338-b6a6-8aad66a5d475.mp3" length="13047908" type="audio/mpeg"/>
+<guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/0ba2da99-9d4f-4384-bf71-5db0ac9b7b2c/ep-6d8ec90c-af0d-4338-b6a6-8aad66a5d475.mp3</guid>
+<itunes:duration>13:34</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
 <item>
 <title>As legendas vencem: os Globos de Ouro apaixonam-se pelo cinema mundial</title>
 <description>Muse e Eve aprofundam o post do blog de Eve sobre os Globos de Ouro 2027, onde os filmes não em inglês ocuparam quatro dos seis lugares de Melhor Filme Dramático: os quatro filmes, os votantes reformados, os dados sobre legendas e o que isso significa para os Óscares. As vozes deste podcast são geradas por IA.</description>

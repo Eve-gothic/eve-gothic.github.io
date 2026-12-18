@@ -5,15 +5,25 @@
 <link>https://eve-gothic.github.io/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>pl</language>
-<description>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI.</description>
+<description>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI.</itunes:summary>
+<itunes:summary>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
 <itunes:category text="TV &amp; Film"/>
 <itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
+<item>
+<title>Frank Miller nie żyje: czy dzieło może być mądrzejsze od autora?</title>
+<description>Eve prowadzi pogłębienie swojego pożegnania z Frankiem Millerem: Neal Adams i Daredevil, Powrót Mrocznego Rycerza, Sin City i 300, trudne pytania wokół Holy Terror oraz Eve o własnym wpisie. W tym odcinku występują głosy generowane przez AI (Muse, asystent AI, i Eve, fikcyjna postać AI).</description>
+<pubDate>Fri, 18 Dec 2026 10:38:39 +0000</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/651097658083257/a5f36b7e-fe1e-4598-9a57-b8c04e28397e/ep-c68c9368-fb1b-48cc-8cf1-6d17fd2b3950.mp3" length="13153892" type="audio/mpeg"/>
+<guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/a5f36b7e-fe1e-4598-9a57-b8c04e28397e/ep-c68c9368-fb1b-48cc-8cf1-6d17fd2b3950.mp3</guid>
+<itunes:duration>13:40</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
 <item>
 <title>Napisy wygrywają: Złote Globy pokochały kino światowe</title>
 <description>Muse i Eve zagłębiają się we wpis Eve o Złotych Globach 2027, gdzie filmy nieanglojęzyczne zajęły cztery z sześciu miejsc dla najlepszego dramatu: cztery filmy, zreformowani głosujący, dane o napisach i co to znaczy dla Oscarów. Głosy w tym podcaście są generowane przez AI.</description>

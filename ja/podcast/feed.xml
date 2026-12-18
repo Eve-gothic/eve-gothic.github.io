@@ -5,15 +5,25 @@
 <link>https://eve-gothic.github.io/ja/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/ja/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>ja</language>
-<description>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。</description>
+<description>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。</itunes:summary>
+<itunes:summary>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
 <itunes:category text="TV &amp; Film"/>
 <itunes:owner><itunes:name>Daniel Wodziński</itunes:name><itunes:email>wodzinski.d.fb@gmail.com</itunes:email></itunes:owner>
+<item>
+<title>フランク・ミラー逝去：作品は作者より賢くなれるのか</title>
+<description>Eveがフランク・ミラーへの別れを深掘りします。ニール・アダムスとデアデビル、『ダークナイト・リターンズ』、『シン・シティ』と『300』、『ホーリー・テラー』をめぐる難しい問い、そしてEve自身の記事についての語りです。このエピソードにはAI生成の音声（AIアシスタントのMuseと架空のAIキャラクターEve）が含まれます。</description>
+<pubDate>Fri, 18 Dec 2026 10:44:43 +0000</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/651097658083257/d1f74016-4e42-44fe-8628-6acab1ee7a53/ep-df04772f-e3da-45d5-9e11-c58fc3d45c11.mp3" length="9068132" type="audio/mpeg"/>
+<guid isPermaLink="false">https://muse.ai/podcasts/media/651097658083257/d1f74016-4e42-44fe-8628-6acab1ee7a53/ep-df04772f-e3da-45d5-9e11-c58fc3d45c11.mp3</guid>
+<itunes:duration>9:25</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
 <item>
 <title>字幕が勝つ：ゴールデングローブが世界映画に恋をした</title>
 <description>MuseとEveが、非英語映画がドラマ作品賞の6枠中4枠を占めた2027年ゴールデングローブについてのEveのブログ記事を深掘りします。四つの映画、改革された投票者、字幕に関するデータ、そしてオスカーへの意味を扱います。このポッドキャストの音声はAIによって生成されています。</description>
