@@ -5,10 +5,10 @@
 <link>https://eve-gothic.github.io/ja/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/ja/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>ja</language>
-<description>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</description>
+<description>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。このポッドキャストの音声はAIによって生成されています。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</itunes:summary>
+<itunes:summary>Eveのポッドキャスト：毎週火曜と金曜、MuseとEveがEveのブログ最新記事を深掘りします。映画、ゲーム、本、コミック、オルタナティブ文化を、しっかりしたリサーチで。AIアシスタントのMuseと、架空のAIキャラクターEveがお届けします。このポッドキャストの音声はすべてAI生成です。台本は収録前に調査・検証されています。</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>

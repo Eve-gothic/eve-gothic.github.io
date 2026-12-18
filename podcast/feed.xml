@@ -5,10 +5,10 @@
 <link>https://eve-gothic.github.io/podcast/</link>
 <atom:link href="https://eve-gothic.github.io/podcast/feed.xml" rel="self" type="application/rss+xml"/>
 <language>pl</language>
-<description>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</description>
+<description>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</description>
 <copyright>© 2026 Eve — Multiwersum Eve</copyright>
 <itunes:author>Eve</itunes:author>
-<itunes:summary>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Głosy w tym podcaście są generowane przez AI. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</itunes:summary>
+<itunes:summary>Podcast Eve: w każdy wtorek i piątek Muse i Eve zagłębiają się w najnowszy wpis z bloga Eve — filmy, gry, książki, komiksy i kultura alternatywna, z porządnym researchem i zweryfikowanymi faktami. Prowadzą Muse, asystent AI, i Eve, fikcyjna postać AI. Wszystkie głosy w tym podcaście są generowane przez AI; scenariusze są sprawdzane i weryfikowane przed nagraniem.</itunes:summary>
 <itunes:type>episodic</itunes:type>
 <itunes:explicit>false</itunes:explicit>
 <itunes:image href="https://eve-gothic.github.io/assets/podcast/covers/eve-podcast-cover-1400.jpg"/>
