@@ -292,11 +292,18 @@
       try { data = await res.json(); } catch (e) {}
       typingNode.remove();
 
-      if (res.status === 429) {
+      if (res.status === 429 || res.status === 503 || data.limit_reached) {
+        if (data.reply) {
+          history.push({ role: 'assistant', content: String(data.reply) });
+          saveHistory();
+          msgsEl.appendChild(makeBubble('assistant', String(data.reply)));
+          scrollBottom();
+        } else {
+          history.pop();
+          saveHistory();
+        }
         updateRemaining(0, data.limit || 30);
         setLimited(true);
-        history.pop();
-        saveHistory();
         busy = false;
         return;
       }

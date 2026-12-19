@@ -500,6 +500,24 @@ def write_context_json(B, posts, write):
             'summary': s.get('lead_pl') or s.get('desc_pl') or '',
             'url': B.SITE + B.path_session('pl', s['slug']),
         })
+    # Opcjonalne wpisy z FB/IG/X z content/social-context.json (dopisywane przez FB Eve lub Muse)
+    soc_path = os.path.join(B.ROOT, 'content', 'social-context.json')
+    if os.path.exists(soc_path):
+        try:
+            soc = json.load(open(soc_path, encoding='utf-8'))
+            soc_items = soc.get('items', soc) if isinstance(soc, dict) else soc
+            if isinstance(soc_items, list):
+                for s in soc_items[:8]:
+                    if isinstance(s, dict) and (s.get('title') or s.get('summary')):
+                        items.append({
+                            'source': str(s.get('source') or 'social'),
+                            'date': str(s.get('date') or ''),
+                            'title': str(s.get('title') or ''),
+                            'summary': str(s.get('summary') or ''),
+                            'url': str(s.get('url') or ''),
+                        })
+        except Exception:
+            pass
     # Stałe sekcje / nowości na stronie
     items.append({
         'source': 'site',
