@@ -214,18 +214,15 @@ body.linki{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,var(--
 /* Galeria I: równa siatka na komputerze (jak Galeria II) — 5.11.2026 */
 @media(min-width:901px){.spread{grid-template-columns:repeat(4,1fr);gap:22px}.spread figure{grid-column:auto!important;margin-top:0!important}.spread figure button{aspect-ratio:3/4!important}}
 
-/* ---- przełącznik 9 języków (9.11.2026): rząd skrótów na szerokim ekranie, rozwijana lista na węższym ---- */
-.langdd{display:none;position:relative;font-family:Inter,system-ui,sans-serif}
+/* ---- przełącznik 9 języków: kompaktowe rozwijane menu na każdym ekranie (19.12.2026) ---- */
+.langdd{display:block;position:relative;font-family:Inter,system-ui,sans-serif}
 .langdd summary{list-style:none;cursor:pointer;color:var(--gold2);border:1px solid rgba(201,163,91,.5);padding:5px 10px;font-size:.68rem;letter-spacing:.18em;min-height:32px;display:flex;align-items:center;gap:6px;user-select:none}
 .langdd summary::-webkit-details-marker{display:none}
-.langdd summary::after{content:"▾";font-size:.8em;letter-spacing:0}
-.langdd[open] summary::after{content:"▴"}
 .langdd nav{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;min-width:170px;background:var(--ink);border:1px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .langdd nav a{color:var(--paper);text-decoration:none;padding:12px 16px;font-size:.92rem;letter-spacing:.02em;border-top:1px solid rgba(201,163,91,.18)}
 .langdd nav a:first-child{border-top:0}
 .langdd nav a:hover,.langdd nav a:focus-visible{background:var(--bur);color:var(--gold2)}
 .langdd nav a[aria-current]{color:var(--gold2)}.langdd nav a[aria-current]::before{content:"✓ ";color:var(--gold)}
-@media(max-width:1180px){.top .langs{display:none}.langdd{display:block}}
 .llangs{flex-wrap:wrap}
 @media(max-width:480px){.llangs{gap:2px}.llangs a{padding:5px 5px;letter-spacing:.12em}}   /* 9 języków w jednym rzędzie na telefonie */
 
@@ -554,3 +551,25 @@ dialog.hadm[open]{animation:hadm-in .25s ease-out}
   .chat-form{padding:10px}
   .chat-send{padding:10px 15px}
 }
+
+/* ---- 19.12.2026: oficjalny sklep Eve w menu i stopce + kompaktowy przełącznik języka (globus + kod ▾) ---- */
+.menu a.navshop{color:var(--gold2);border:1px solid rgba(201,163,91,.55);padding:6px 13px;margin:-6px 0;letter-spacing:.26em;transition:background .25s,color .25s,border-color .25s}
+.menu a.navshop:hover,.menu a.navshop:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.menu a.navshop .ext{display:inline-block;margin-left:.45em;font-size:.95em;letter-spacing:0}
+:lang(ja) .menu a.navshop,:lang(zh) .menu a.navshop{letter-spacing:.12em}
+@media(max-width:900px){.menu a.navshop{border:0;border-top:1px solid rgba(201,163,91,.2);margin:0;padding:16px 20px;color:var(--gold2)}.menu a.navshop:hover{background:rgba(201,163,91,.08);color:var(--gold2)}}
+@media(min-width:901px) and (max-width:1280px){.menu{gap:clamp(14px,2.2vw,28px)}.top .right{margin-left:18px}}
+footer a.shopf{color:var(--gold2)}
+.langdd summary{border-radius:2px;padding:5px 9px;gap:7px;transition:border-color .25s,background .25s}
+.langdd summary:hover,.langdd[open] summary{border-color:var(--gold);background:rgba(201,163,91,.08)}
+.langdd summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.langdd .globe{opacity:.9;flex:none}
+.langdd .chev{font-size:.72em;letter-spacing:0;transition:transform .2s}
+.langdd[open] .chev{transform:rotate(180deg)}
+.langdd nav{z-index:120;min-width:196px;max-height:min(70vh,440px);overflow-y:auto;background:#0a0709;border-color:rgba(201,163,91,.7);padding:4px 0}
+.langdd nav a{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:.9rem;white-space:nowrap}
+.langdd nav a .lc{font-family:Inter,system-ui,sans-serif;font-size:.66rem;letter-spacing:.18em;color:var(--gold);min-width:2.2em}
+.langdd nav a[aria-current]{background:rgba(201,163,91,.1)}
+.langdd nav a[aria-current]::after{content:"✓";margin-left:auto;color:var(--gold);padding-left:10px}
+.langdd nav a[aria-current]::before{content:none}
+@media(max-width:420px){.langdd summary{padding:5px 8px;gap:5px}.top .right{gap:8px;margin-left:12px}}

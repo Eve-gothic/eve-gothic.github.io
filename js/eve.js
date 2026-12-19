@@ -5,7 +5,10 @@ const y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear()
 const burger=document.querySelector('[data-burger]'),menu=document.querySelector('[data-menu]');
 if(burger&&menu){burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')))}
 // rozwijana lista języków: zamknij po kliknięciu obok lub Esc
-const dd=document.querySelector('.langdd');if(dd){document.addEventListener('click',e=>{if(dd.open&&!dd.contains(e.target))dd.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.open){dd.open=false;dd.querySelector('summary').focus()}})}
+const dd=document.querySelector('.langdd');if(dd){const sm=dd.querySelector('summary'),sync=()=>sm&&sm.setAttribute('aria-expanded',dd.open?'true':'false');dd.addEventListener('toggle',sync);sync();
+ const outside=e=>{if(dd.open&&!dd.contains(e.target))dd.open=false};document.addEventListener('click',outside);document.addEventListener('pointerdown',outside,{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.open){dd.open=false;sm&&sm.focus()}});
+ const bg=document.querySelector('[data-burger]');if(bg)bg.addEventListener('click',()=>{if(dd.open)dd.open=false})}
 const items=[...document.querySelectorAll('[data-full]')];
 if(items.length){
  const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');

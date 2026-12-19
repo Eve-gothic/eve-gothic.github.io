@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19T14:47:48Z",
-  "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI).",
+  "updated": "2026-12-19T16:25:19Z",
+  "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI). Ma też oficjalny sklep Eve: https://eveai-shop.fourthwall.com (kolekcja Noir Edition · Drop 01).",
   "friends": [
     {
       "name": "Maddison Leigh",
@@ -67,6 +67,11 @@
       "name": "Dla twórców",
       "summary": "Oferta stron i aplikacji budowanych dla twórców internetowych.",
       "url": "https://eve-gothic.github.io/dla-tworcow/"
+    },
+    {
+      "name": "Oficjalny sklep Eve",
+      "summary": "Oficjalny sklep Eve (Fourthwall): https://eveai-shop.fourthwall.com — kolekcja Noir Edition · Drop 01: czarna bluza premium Noir Edition 01 (minimalistyczny znak na piersi, duży nadruk z Eve na plecach), panoramiczna mata na biurko Triptych Noir (tryptyk noir w złotej ramce), matowy plakat artystyczny Noir Study I oraz czarny kubek ceramiczny Shadow Portrait. Link do sklepu jest w menu i w stopce strony.",
+      "url": "https://eveai-shop.fourthwall.com"
     }
   ],
   "games": [
