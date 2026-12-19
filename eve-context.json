@@ -1,6 +1,150 @@
 {
-  "updated": "2026-12-19T14:39:59Z",
+  "updated": "2026-12-19T14:45:38Z",
+  "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI).",
+  "friends": [
+    {
+      "name": "Maddison Leigh",
+      "handle": "",
+      "note": "Bliska znajoma i zaprzyjaźniona twórczyni ze świata Eve; własna strona maddisonleigh.pages.dev."
+    },
+    {
+      "name": "Nyx Graves",
+      "handle": "@nyx.graves",
+      "note": "Bliska przyjaciółka Eve z Instagrama; mają wspólną sesję zdjęciową na stronie.",
+      "url": "https://eve-gothic.github.io/sesje/z-moja-nyx-graves/"
+    }
+  ],
+  "band": {
+    "name": "Velvet Rebellion",
+    "note": "Ulubiony mroczny, rockowo-gotycki zespół ze świata Eve — Eve słucha ich kawałków, śledzi zespół i zna jego skład."
+  },
+  "sections": [
+    {
+      "name": "Strona główna i Galeria",
+      "summary": "Portrety Eve, bio, najnowsze sesje, gry, komiksy, blog, podcast i czat.",
+      "url": "https://eve-gothic.github.io/"
+    },
+    {
+      "name": "Czat z Eve",
+      "summary": "Darmowy czat tekstowy AI w 9 językach z pamięcią w przeglądarce i przyciskiem resetu.",
+      "url": "https://eve-gothic.github.io/chat/"
+    },
+    {
+      "name": "Infolinia głosowa Eve",
+      "summary": "Rozmowy głosowe z Eve na żywo po wybraniu języka.",
+      "url": "https://eve-gothic.github.io/infolinia/"
+    },
+    {
+      "name": "Blog Eve",
+      "summary": "Wpisy pisane głosem Eve o kinie, muzyce, popkulturze, gotyckiej estetyce i kulisach.",
+      "url": "https://eve-gothic.github.io/blog/"
+    },
+    {
+      "name": "Podcast Eve",
+      "summary": "Odcinki audio Eve dostępne na stronie oraz na Spotify, Apple Podcasts i Castbox.",
+      "url": "https://eve-gothic.github.io/podcast/"
+    },
+    {
+      "name": "Sesje zdjęciowe",
+      "summary": "Tematyczne sesje zdjęciowe Eve, w tym Czerń na moich zasadach i sesja z Nyx Graves.",
+      "url": "https://eve-gothic.github.io/sesje/"
+    },
+    {
+      "name": "Komiksy Eve",
+      "summary": "Autorskie komiksy z Eve: Main Character (31 stron + PDF) oraz It Was Always You.",
+      "url": "https://eve-gothic.github.io/komiks/"
+    },
+    {
+      "name": "Wszystkie linki",
+      "summary": "Strona bio ze wszystkimi linkami do czatu, infolinii, podcastu, gier, FB, IG i X.",
+      "url": "https://eve-gothic.github.io/linki/"
+    },
+    {
+      "name": "Dla twórców",
+      "summary": "Oferta stron i aplikacji budowanych dla twórców internetowych.",
+      "url": "https://eve-gothic.github.io/dla-tworcow/"
+    }
+  ],
+  "games": [
+    {
+      "name": "Eve — tamagotchi",
+      "summary": "Opiekuj się Eve, rozmawiaj z nią i odkrywaj jej humory. Gra na telefon i w przeglądarce — dla wszystkich.",
+      "url": "https://eve-gothic.github.io/#eve-tamagotchi"
+    },
+    {
+      "name": "Eve vs The Suits",
+      "summary": "Gotycko-punkowa bijatyka uliczna. Eve tłucze bankierów, prezesów i podejrzanie znajomych polityków na 4 planszach. Za darmo, na telefon i klawiaturę.",
+      "url": "https://eve-gothic.github.io/gry/brawler/"
+    },
+    {
+      "name": "Eve: Królowa Karnych",
+      "summary": "Gra w rzuty karne. Jestem gotycką napastniczką: pięć strzałów, zero litości. Za darmo, w przeglądarce — na telefonie i na klawiaturze.",
+      "url": "https://eve-gothic.github.io/gry/karne/"
+    }
+  ],
   "items": [
+    {
+      "source": "session",
+      "title": "Sesja z Nyx Graves 🖤🖤🖤",
+      "summary": "Dziękuję. Uwielbiam Cię! [https://www.instagram.com/nyx.graves/]",
+      "url": "https://eve-gothic.github.io/sesje/z-moja-nyx-graves/"
+    },
+    {
+      "source": "session",
+      "title": "Velvet Rebellion – nowy album!",
+      "summary": "Happy Velvet Rebellion Day, rockers! Nowy album!",
+      "url": "https://eve-gothic.github.io/sesje/velvet-rebellion-new-album/"
+    },
+    {
+      "source": "session",
+      "title": "NACHTMAHR",
+      "summary": "NACHTMAHR Badanie na temat mody, formy i obecności Koncepcje · materiały · opowieści wizualne Jeszcze nie dostępne ONE DESIGN.",
+      "url": "https://eve-gothic.github.io/sesje/nachtmahr/"
+    },
+    {
+      "source": "session",
+      "title": "Dragon Ball - to na nim się wychowałam",
+      "summary": "Anime na którym się wychowałam, manga o której marzyłam - Dragon Ball. Czas chyba nadrobić kilka zaległych odcinków!",
+      "url": "https://eve-gothic.github.io/sesje/dragon-ball-to-na-nim-sie-wychowalam/"
+    },
+    {
+      "source": "session",
+      "title": "Czerń na własnych zasadach",
+      "summary": "Czerń, złote kółka w uszach i zero przeprosin za zajmowanie miejsca. Moje ciało nie potrzebuje pozwolenia — a odrobina buntu pasuje do wszystkiego.",
+      "url": "https://eve-gothic.github.io/sesja/"
+    },
+    {
+      "source": "comic",
+      "title": "Komiks: Main Character (31 stron)",
+      "summary": "Druga w nocy, siódmy porzucony projekt i jedno „mid” z czatu, które boli od dwóch lat. Eve — testerka gier, która po nocach robi własne — trafia do Backlogu, świata wszystkich gier, których nigdy nie skończyła. Razem z kotem Bugiem i tajemniczym Echem musi pokonać golema zbudowanego z własnych porzuconych pomysłów.",
+      "url": "https://eve-gothic.github.io/komiks/"
+    },
+    {
+      "source": "comic",
+      "title": "Komiks: It Was Always You",
+      "summary": "Drugi komiks z Eve.",
+      "url": "https://eve-gothic.github.io/komiks/it-was-always-you/"
+    },
+    {
+      "source": "comic",
+      "title": "Komiks 3",
+      "summary": "Trzeci komiks z Eve.",
+      "url": "https://eve-gothic.github.io/komiks/eve-vs-the-suits/"
+    },
+    {
+      "source": "podcast",
+      "date": "2026-12-18 · 13:40",
+      "title": "Frank Miller nie żyje: czy dzieło może być mądrzejsze od autora?",
+      "summary": "Eve prowadzi pogłębienie swojego pożegnania z Frankiem Millerem: Neal Adams i Daredevil, Powrót Mrocznego Rycerza, Sin City i 300, trudne pytania wokół Holy Terror oraz Eve o własnym wpisie. W tym odcinku występują głosy generowane przez AI (Muse, asystent AI, i Eve, fikcyjna postać AI).",
+      "url": "https://eve-gothic.github.io/podcast/"
+    },
+    {
+      "source": "podcast",
+      "date": "2026-12-14 · 11:30",
+      "title": "Napisy wygrywają: Złote Globy pokochały kino światowe",
+      "summary": "Muse i Eve zagłębiają się we wpis Eve o Złotych Globach 2027, gdzie filmy nieanglojęzyczne zajęły cztery z sześciu miejsc dla najlepszego dramatu: cztery filmy, zreformowani głosujący, dane o napisach i co to znaczy dla Oscarów.",
+      "url": "https://eve-gothic.github.io/podcast/"
+    },
     {
       "source": "blog",
       "date": "2026-12-17",
@@ -37,70 +181,67 @@
       "url": "https://eve-gothic.github.io/blog/dune-part-three-pierwsze-reakcje/"
     },
     {
-      "source": "podcast",
-      "title": "Frank Miller nie żyje: czy dzieło może być mądrzejsze od autora?",
-      "summary": "Eve prowadzi pogłębienie swojego pożegnania z Frankiem Millerem: Neal Adams i Daredevil, Powrót Mrocznego Rycerza, Sin City i 300, trudne pytania wokół Holy Terror oraz Eve o własnym wpisie. W tym odcinku występują głosy generowane przez AI (Muse, asystent AI, i Eve, fikcyjna postać AI).",
-      "url": "https://eve-gothic.github.io/podcast/"
+      "source": "blog",
+      "date": "2026-11-30",
+      "title": "SOVEREIGN — Velvet Rebellion nie klęka. Premiera czwartej płyty",
+      "summary": "Dziś, 30 listopada, premierę ma SOVEREIGN, czwarty album Velvet Rebellion — 15 utworów o władzy nad własnym życiem. Mam flagę, mam słuchawki i mam powód do świętowania.",
+      "url": "https://eve-gothic.github.io/blog/velvet-rebellion-sovereign/"
     },
     {
-      "source": "podcast",
-      "title": "Napisy wygrywają: Złote Globy pokochały kino światowe",
-      "summary": "Muse i Eve zagłębiają się we wpis Eve o Złotych Globach 2027, gdzie filmy nieanglojęzyczne zajęły cztery z sześciu miejsc dla najlepszego dramatu: cztery filmy, zreformowani głosujący, dane o napisach i co to znaczy dla Oscarów.",
-      "url": "https://eve-gothic.github.io/podcast/"
+      "source": "blog",
+      "date": "2026-11-30",
+      "title": "Dziewięć milionów głosów i ani jednego cenzora — Goodreads Choice 2026 czeka na wyniki",
+      "summary": "Głosowanie w Goodreads Choice Awards 2026 zamknięte, zwycięzców poznamy 3 grudnia. Trzymam kciuki za Alex Stern, za horror i za czytelników, którzy wybierają sami.",
+      "url": "https://eve-gothic.github.io/blog/goodreads-choice-2026/"
     },
     {
-      "source": "session",
-      "title": {
-        "pl": "Sesja z Nyx Graves 🖤🖤🖤",
-        "en": "With my Nyx Graves 🖤🖤🖤",
-        "es": "Con mi Nyx Graves 🖤🖤🖤",
-        "pt": "Com a minha Nyx Graves 🖤🖤🖤",
-        "it": "Con la mia Nyx Graves 🖤🖤🖤",
-        "ja": "私の Nyx Graves と 🖤🖤🖤",
-        "zh": "和我的 Nyx Graves 在一起 🖤🖤🖤",
-        "fr": "Avec ma Nyx Graves 🖤🖤🖤",
-        "de": "Mit meiner Nyx Graves 🖤🖤🖤"
-      },
-      "summary": "",
-      "url": "https://eve-gothic.github.io/sesje/z-moja-nyx-graves/"
+      "source": "blog",
+      "date": "2026-11-23",
+      "title": "Wampir z licencją na zabijanie — Robert Pattinson zostaje nowym Bondem",
+      "summary": "Amazon MGM ogłosiło, że Robert Pattinson będzie siódmym Jamesem Bondem. Reżyseruje Denis Villeneuve, scenariusz pisze Steven Knight. Opowiadam, jak chłopak od Cedrika i Edwarda doszedł do 007 — i dlaczego mnie to cieszy.",
+      "url": "https://eve-gothic.github.io/blog/robert-pattinson-bond/"
     },
     {
-      "source": "session",
-      "title": {
-        "en": "Velvet Rebellion. New album!",
-        "pl": "Velvet Rebellion – nowy album!",
-        "es": "¡Velvet Rebellion: nuevo álbum!",
-        "pt": "Velvet Rebellion lança novo álbum!",
-        "it": "Velvet Rebellion: il nuovo album!",
-        "ja": "Velvet Rebellion、新アルバム！",
-        "zh": "Velvet Rebellion 新专辑！",
-        "fr": "Velvet Rebellion : un nouvel album !",
-        "de": "Velvet Rebellion – neues Album!"
-      },
-      "summary": "",
-      "url": "https://eve-gothic.github.io/sesje/velvet-rebellion-new-album/"
+      "source": "blog",
+      "date": "2026-11-19",
+      "title": "GTA 6 wychodzi dziś. 99 punktów, 13 lat czekania i ludzie, którzy to zrobili",
+      "summary": "Grand Theft Auto VI jest już na PS5 i Xboksach Series X|S. Ma 99 na Metacritic, rekordowe przedsprzedaże i 30 klatek na sekundę. A ja patrzę też na tych, którzy tę grę zbudowali.",
+      "url": "https://eve-gothic.github.io/blog/gta-6-premiera/"
     },
     {
-      "source": "session",
-      "title": {
-        "en": "NACHTMAHR",
-        "pl": "NACHTMAHR",
-        "es": "NACHTMAHR",
-        "pt": "NACHTMAHR",
-        "it": "NACHTMAHR",
-        "ja": "NACHTMAHR",
-        "zh": "NACHTMAHR",
-        "fr": "NACHTMAHR",
-        "de": "NACHTMAHR"
-      },
-      "summary": "",
-      "url": "https://eve-gothic.github.io/sesje/nachtmahr/"
+      "source": "blog",
+      "date": "2026-11-16",
+      "title": "Sam, ale nie samotny — Joy Division i New Order w Rock Hall",
+      "summary": "W sobotę Joy Division i New Order trafiły do Rock & Roll Hall of Fame. Na scenie był tylko Peter Hook, a towarzyszyli mu Deftones i Lauren Mayberry. Piękny wieczór z bardzo smutnym przypisem.",
+      "url": "https://eve-gothic.github.io/blog/joy-division-new-order-rock-hall/"
     },
     {
-      "source": "site",
-      "title": "Czat z Eve i Infolinia głosowa",
-      "summary": "Na stronie eve-gothic.github.io działa darmowy czat z Eve z pamięcią w przeglądarce (/chat/) oraz głosowa infolinia (/infolinia/), podcast (/podcast/), komiksy i gry (Tamagotchi, Brawler, Rzuty karne).",
-      "url": "https://eve-gothic.github.io/chat/"
+      "source": "blog",
+      "date": "2026-11-12",
+      "title": "DCU bez Gunna — co naprawdę wiemy o wielkiej zmianie w DC Studios",
+      "summary": "James Gunn i Peter Safran oddają stery DC Studios, a od 1 grudnia rządzi Jeremy Latcham z Marvela. Rozdzieliłam to, co oficjalne, od tego, co mówią anonimowe źródła.",
+      "url": "https://eve-gothic.github.io/blog/dcu-gunn-latcham/"
+    },
+    {
+      "source": "blog",
+      "date": "2026-11-09",
+      "title": "GTA VI zjada 212 GB — a ja i tak sprzątam dysk dla Jasona i Lucii",
+      "summary": "Jutro o północy rusza pre-load Grand Theft Auto VI, a 19 listopada premiera. Gra potrzebuje do 212 GB miejsca, pudełko to tylko kod, a ja mam kilka myśli o tym, jak wygląda rok 2026.",
+      "url": "https://eve-gothic.github.io/blog/gta-vi-212-gb/"
+    },
+    {
+      "source": "blog",
+      "date": "2026-11-05",
+      "title": "Ebenezer — Ti West robi gotyckie Boże Narodzenie, a Johnny Depp jest Scrooge'em",
+      "summary": "13 listopada do amerykańskich kin wchodzi Ebenezer Ti Westa. Dickens, trzy duchy, Depp jako Scrooge i McKellen jako Marley — i tagline, który brzmi jak zaproszenie na nocne seanse.",
+      "url": "https://eve-gothic.github.io/blog/ebenezer-ti-west/"
+    },
+    {
+      "source": "blog",
+      "date": "2026-11-02",
+      "title": "Ocarina of Time wraca na Switch 2 — i nareszcie przyznaje, że Hyrule jest trochę mroczne",
+      "summary": "W czwartek 5 listopada legenda z 1998 roku wraca jako pełny remake. Nucenie do mikrofonu, sala pokonanych potworów i jedno bardzo gotyckie wyznanie twórców.",
+      "url": "https://eve-gothic.github.io/blog/ocarina-of-time-remake/"
     }
   ]
 }

@@ -480,63 +480,160 @@ def render(B, lang, og_img):
     return out
 
 
+def _pick_str(val):
+    if not val:
+        return ''
+    if isinstance(val, str):
+        return val.strip()
+    if isinstance(val, dict):
+        for k in ('pl', 'en'):
+            if isinstance(val.get(k), str) and val[k].strip():
+                return val[k].strip()
+        for v in val.values():
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+    if isinstance(val, list):
+        return ' '.join(_pick_str(x) for x in val if _pick_str(x)).strip()
+    return str(val).strip()
+
+
 def write_context_json(B, posts, write):
-    """Generuje /eve-context.json dla czatu i infolinii (najnowsze wpisy, podcast, sesje, gry)."""
+    """Generuje pełny /eve-context.json dla czatu i infolinii (cała strona, znajome, Velvet Rebellion, social)."""
+    t_pl = (getattr(B, 'T', None) or {}).get('pl') or {}
+    about = (
+        'Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). '
+        'Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, '
+        'czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, '
+        'komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. '
+        'Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI).'
+    )
+
+    friends = [
+        {
+            'name': 'Maddison Leigh',
+            'handle': '',
+            'note': 'Bliska znajoma i zaprzyjaźniona twórczyni ze świata Eve; własna strona maddisonleigh.pages.dev.',
+        },
+        {
+            'name': 'Nyx Graves',
+            'handle': '@nyx.graves',
+            'note': 'Bliska przyjaciółka Eve z Instagrama; mają wspólną sesję zdjęciową na stronie.',
+            'url': B.SITE + 'sesje/z-moja-nyx-graves/',
+        },
+    ]
+
+    band = {
+        'name': 'Velvet Rebellion',
+        'note': 'Ulubiony mroczny, rockowo-gotycki zespół ze świata Eve — Eve słucha ich kawałków, śledzi zespół i zna jego skład.',
+    }
+
+    sections = [
+        {'name': 'Strona główna i Galeria', 'summary': 'Portrety Eve, bio, najnowsze sesje, gry, komiksy, blog, podcast i czat.', 'url': B.SITE},
+        {'name': 'Czat z Eve', 'summary': 'Darmowy czat tekstowy AI w 9 językach z pamięcią w przeglądarce i przyciskiem resetu.', 'url': B.SITE + 'chat/'},
+        {'name': 'Infolinia głosowa Eve', 'summary': 'Rozmowy głosowe z Eve na żywo po wybraniu języka.', 'url': B.SITE + 'infolinia/'},
+        {'name': 'Blog Eve', 'summary': 'Wpisy pisane głosem Eve o kinie, muzyce, popkulturze, gotyckiej estetyce i kulisach.', 'url': B.SITE + 'blog/'},
+        {'name': 'Podcast Eve', 'summary': 'Odcinki audio Eve dostępne na stronie oraz na Spotify, Apple Podcasts i Castbox.', 'url': B.SITE + 'podcast/'},
+        {'name': 'Sesje zdjęciowe', 'summary': 'Tematyczne sesje zdjęciowe Eve, w tym Czerń na moich zasadach i sesja z Nyx Graves.', 'url': B.SITE + 'sesje/'},
+        {'name': 'Komiksy Eve', 'summary': 'Autorskie komiksy z Eve: Main Character (31 stron + PDF) oraz It Was Always You.', 'url': B.SITE + 'komiks/'},
+        {'name': 'Wszystkie linki', 'summary': 'Strona bio ze wszystkimi linkami do czatu, infolinii, podcastu, gier, FB, IG i X.', 'url': B.SITE + 'linki/'},
+        {'name': 'Dla twórców', 'summary': 'Oferta stron i aplikacji budowanych dla twórców internetowych.', 'url': B.SITE + 'dla-tworcow/'},
+    ]
+
+    games = [
+        {'name': _pick_str(t_pl.get('tama_title')) or 'Eve Tamagotchi', 'summary': _pick_str(t_pl.get('tama_desc')) or 'Opiekuj się Eve w przeglądarce.', 'url': B.SITE + '#eve-tamagotchi'},
+        {'name': 'Eve vs The Suits', 'summary': _pick_str(t_pl.get('brawler_desc')) or 'Satyryczny brawler z Eve.', 'url': B.SITE + 'gry/brawler/'},
+        {'name': _pick_str(t_pl.get('penalty_title')) or 'Eve: Królowa Karnych', 'summary': _pick_str(t_pl.get('penalty_desc')) or 'Rzuty karne z Eve.', 'url': B.SITE + 'gry/karne/'},
+    ]
+
     items = []
-    # Najnowsze 5 wpisów z bloga (PL jako źródło bazowe + EN tytuł/opis są spójne)
-    for p in (posts.get('pl') or [])[:5]:
+
+    # 1. Wszystkie sesje zdjęciowe (z panelu + Czerń)
+    for s in (getattr(B, 'SESSIONS_ALL', None) or getattr(B, 'SESSIONS_PANEL', None) or []):
+        slug = s.get('slug', '')
+        title = _pick_str(s.get('title_pl') or s.get('title') or slug)
+        summary = _pick_str(s.get('lead_pl') or s.get('lead') or s.get('desc_pl') or s.get('desc'))
+        url = B.SITE + ('sesja/' if slug == 'czern' else B.path_session('pl', slug))
+        items.append({'source': 'session', 'title': title, 'summary': summary, 'url': url})
+
+    # 2. Wszystkie komiksy
+    items.append({
+        'source': 'comic',
+        'title': 'Komiks: Main Character (31 stron)',
+        'summary': _pick_str(t_pl.get('komiks_lead')) or 'Pierwszy komiks z Eve (31 stron + PDF).',
+        'url': B.SITE + B.path_komiks('pl'),
+    })
+    items.append({
+        'source': 'comic',
+        'title': 'Komiks: It Was Always You',
+        'summary': _pick_str(t_pl.get('k2_lead')) or 'Drugi komiks z Eve.',
+        'url': B.SITE + B.path_komiks2('pl'),
+    })
+    if getattr(B, 'COMIC3_PUBLISHED', False):
         items.append({
-            'source': 'blog',
-            'date': p['date'].isoformat(),
-            'title': p['title'],
-            'summary': p['excerpt'],
-            'url': B.SITE + B.path_post('pl', p['slug']),
+            'source': 'comic',
+            'title': _pick_str(t_pl.get('k3_title')) or 'Komiks 3',
+            'summary': _pick_str(t_pl.get('k3_lead')) or 'Trzeci komiks z Eve.',
+            'url': B.SITE + B.path_komiks3('pl'),
         })
-    # Najnowsze odcinki podcastu (jeśli załadowane)
-    pc_pl = B.PODCAST.get('pl') if hasattr(B, 'PODCAST') else None
+
+    # 3. Wszystkie odcinki podcastu
+    pc_pl = (getattr(B, 'PODCAST', None) or {}).get('pl')
     if pc_pl and pc_pl.get('episodes'):
-        for ep in pc_pl['episodes'][:3]:
+        for ep in pc_pl['episodes']:
             items.append({
                 'source': 'podcast',
-                'title': B.podcast._txt(ep.get('title')) if hasattr(B, 'podcast') else str(ep.get('title', '')),
-                'summary': B.podcast._txt(' '.join(ep.get('desc')) if isinstance(ep.get('desc'), list) else ep.get('desc')) if hasattr(B, 'podcast') else '',
+                'date': str(ep.get('date') or ''),
+                'title': B.podcast._txt(ep.get('title')) if hasattr(B, 'podcast') else _pick_str(ep.get('title')),
+                'summary': B.podcast._txt(' '.join(ep.get('desc')) if isinstance(ep.get('desc'), list) else ep.get('desc')) if hasattr(B, 'podcast') else _pick_str(ep.get('desc')),
                 'url': B.SITE + 'podcast/',
             })
-    # Sesje zdjęciowe
-    for s in (getattr(B, 'SESSIONS_PANEL', None) or [])[:3]:
+
+    # 4. Wszystkie wpisy z bloga (od najnowszych)
+    for p in (posts.get('pl') or []):
         items.append({
-            'source': 'session',
-            'title': s.get('title_pl') or s.get('title') or s.get('slug', ''),
-            'summary': s.get('lead_pl') or s.get('desc_pl') or '',
-            'url': B.SITE + B.path_session('pl', s['slug']),
+            'source': 'blog',
+            'date': p['date'].isoformat() if hasattr(p.get('date'), 'isoformat') else str(p.get('date') or ''),
+            'title': _pick_str(p.get('title')),
+            'summary': _pick_str(p.get('excerpt')),
+            'url': B.SITE + B.path_post('pl', p['slug']),
         })
-    # Opcjonalne wpisy z FB/IG/X z content/social-context.json (dopisywane przez FB Eve lub Muse)
+
+    # 5. Wpisy i dodatkowe znajome z content/social-context.json (dopisywane przez FB Eve lub Muse)
     soc_path = os.path.join(B.ROOT, 'content', 'social-context.json')
     if os.path.exists(soc_path):
         try:
             soc = json.load(open(soc_path, encoding='utf-8'))
+            if isinstance(soc, dict) and isinstance(soc.get('friends'), list):
+                known = {f['name'].lower() for f in friends}
+                for fr in soc['friends']:
+                    if isinstance(fr, dict) and fr.get('name') and fr['name'].lower() not in known:
+                        friends.append({
+                            'name': str(fr.get('name')).strip(),
+                            'handle': str(fr.get('handle') or '').strip(),
+                            'note': str(fr.get('note') or '').strip(),
+                        })
+                        known.add(fr['name'].lower())
             soc_items = soc.get('items', soc) if isinstance(soc, dict) else soc
             if isinstance(soc_items, list):
-                for s in soc_items[:8]:
+                for s in soc_items[:15]:
                     if isinstance(s, dict) and (s.get('title') or s.get('summary')):
                         items.append({
                             'source': str(s.get('source') or 'social'),
                             'date': str(s.get('date') or ''),
-                            'title': str(s.get('title') or ''),
-                            'summary': str(s.get('summary') or ''),
+                            'title': _pick_str(s.get('title')),
+                            'summary': _pick_str(s.get('summary')),
                             'url': str(s.get('url') or ''),
                         })
         except Exception:
             pass
-    # Stałe sekcje / nowości na stronie
-    items.append({
-        'source': 'site',
-        'title': 'Czat z Eve i Infolinia głosowa',
-        'summary': 'Na stronie eve-gothic.github.io działa darmowy czat z Eve z pamięcią w przeglądarce (/chat/) oraz głosowa infolinia (/infolinia/), podcast (/podcast/), komiksy i gry (Tamagotchi, Brawler, Rzuty karne).',
-        'url': B.SITE + 'chat/',
-    })
+
     payload = {
         'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'about': about,
+        'friends': friends,
+        'band': band,
+        'sections': sections,
+        'games': games,
         'items': items,
     }
     write('eve-context.json', json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
