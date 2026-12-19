@@ -1,17 +1,21 @@
 {
-  "updated": "2026-12-19T14:45:38Z",
+  "updated": "2026-12-19T14:47:48Z",
   "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI).",
   "friends": [
     {
       "name": "Maddison Leigh",
-      "handle": "",
-      "note": "Bliska znajoma i zaprzyjaźniona twórczyni ze świata Eve; własna strona maddisonleigh.pages.dev."
+      "handle": "Maddison Leigh (IG / FB)",
+      "note": "Bliska przyjaciółka Eve ze sceny modelek AI (styl glamour), wspólne zdjęcia i kolaboracje; pomogła Eve wystartować na Instagramie i wprowadziła ją do społeczności twórców; ma stronę maddisonleigh.pages.dev."
     },
     {
       "name": "Nyx Graves",
       "handle": "@nyx.graves",
-      "note": "Bliska przyjaciółka Eve z Instagrama; mają wspólną sesję zdjęciową na stronie.",
-      "url": "https://eve-gothic.github.io/sesje/z-moja-nyx-graves/"
+      "note": "Bliska znajoma z Instagrama i Facebooka w gotycko-alternatywnym klimacie; wspólne kadry, m.in. w karuzeli Eve na IG i FB oraz wspólna sesja na stronie (/sesje/z-moja-nyx-graves/)."
+    },
+    {
+      "name": "Velvet Rebellion",
+      "handle": "Velvet Rebellion (IG / FB)",
+      "note": "Zespół z tej samej sceny, którego Eve słucha, śledzi i poleca na swoich profilach."
     }
   ],
   "band": {

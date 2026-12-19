@@ -604,15 +604,20 @@ def write_context_json(B, posts, write):
         try:
             soc = json.load(open(soc_path, encoding='utf-8'))
             if isinstance(soc, dict) and isinstance(soc.get('friends'), list):
-                known = {f['name'].lower() for f in friends}
+                by_name = {f['name'].lower(): i for i, f in enumerate(friends)}
                 for fr in soc['friends']:
-                    if isinstance(fr, dict) and fr.get('name') and fr['name'].lower() not in known:
-                        friends.append({
+                    if isinstance(fr, dict) and fr.get('name'):
+                        entry = {
                             'name': str(fr.get('name')).strip(),
                             'handle': str(fr.get('handle') or '').strip(),
                             'note': str(fr.get('note') or '').strip(),
-                        })
-                        known.add(fr['name'].lower())
+                        }
+                        k = entry['name'].lower()
+                        if k in by_name:
+                            friends[by_name[k]] = entry
+                        else:
+                            by_name[k] = len(friends)
+                            friends.append(entry)
             soc_items = soc.get('items', soc) if isinstance(soc, dict) else soc
             if isinstance(soc_items, list):
                 for s in soc_items[:15]:

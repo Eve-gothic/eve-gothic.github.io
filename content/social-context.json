@@ -1,5 +1,21 @@
 {
-  "note": "Krótkie podsumowania ostatnich postów z FB, IG i X (dopisywane przez FB Eve lub Muse). scripts/build.py automatycznie łączy je z eve-context.json.",
-  "items": [],
-  "friends": []
+  "note": "Krótkie podsumowania ostatnich postów z FB, IG i X oraz lista znajomych Eve (dopisywane przez FB Eve lub Muse). scripts/build.py automatycznie łączy je z eve-context.json.",
+  "friends": [
+    {
+      "name": "Maddison Leigh",
+      "handle": "Maddison Leigh (IG / FB)",
+      "note": "Bliska przyjaciółka Eve ze sceny modelek AI (styl glamour), wspólne zdjęcia i kolaboracje; pomogła Eve wystartować na Instagramie i wprowadziła ją do społeczności twórców; ma stronę maddisonleigh.pages.dev."
+    },
+    {
+      "name": "Nyx Graves",
+      "handle": "@nyx.graves",
+      "note": "Bliska znajoma z Instagrama i Facebooka w gotycko-alternatywnym klimacie; wspólne kadry, m.in. w karuzeli Eve na IG i FB oraz wspólna sesja na stronie (/sesje/z-moja-nyx-graves/)."
+    },
+    {
+      "name": "Velvet Rebellion",
+      "handle": "Velvet Rebellion (IG / FB)",
+      "note": "Zespół z tej samej sceny, którego Eve słucha, śledzi i poleca na swoich profilach."
+    }
+  ],
+  "items": []
 }
