@@ -43,7 +43,8 @@ UI = {
   fact_ph='Dodaj fakt (np. lubię rocka i ciemną kawę)',
   add='Dodaj',
   save='Zapisz',
-  clear_chat='Nowa rozmowa',
+  clear_chat='Resetuj czat',
+  reset_confirm='Zresetować rozmowę, historię i pamięć Eve w tej przeglądarce?',
   clear_mem='Wyczyść pamięć',
   empty_mem='Na razie czysta karta — przedstaw się Eve na czacie albo dopisz coś tutaj.',
   limit_msg='Dzienny limit darmowych wiadomości na dziś się wyczerpał — wróć jutro albo zadzwoń do mnie na infolinię.',
@@ -82,7 +83,8 @@ UI = {
   fact_ph='Add a fact (e.g. loves goth rock and espresso)',
   add='Add',
   save='Save',
-  clear_chat='New chat',
+  clear_chat='Reset chat',
+  reset_confirm='Reset the conversation, history, and Eve\u2019s memory in this browser?',
   clear_mem='Clear memory',
   empty_mem='Blank slate so far — introduce yourself in chat or add a note here.',
   limit_msg="You've hit today's free message limit — come back tomorrow, or call me on the voice hotline.",
@@ -121,7 +123,8 @@ UI = {
   fact_ph='Añade un dato (ej. me gusta el rock oscuro)',
   add='Añadir',
   save='Guardar',
-  clear_chat='Nuevo chat',
+  clear_chat='Reiniciar chat',
+  reset_confirm='¿Reiniciar la conversación, el historial y la memoria de Eve en este navegador?',
   clear_mem='Borrar memoria',
   empty_mem='Página en blanco por ahora: preséntate en el chat o añade algo aquí.',
   limit_msg='Has alcanzado el límite diario de mensajes gratis. Vuelve mañana o llámame a la línea de voz.',
@@ -160,7 +163,8 @@ UI = {
   fact_ph='Adicione um fato (ex. gosto de rock e café preto)',
   add='Adicionar',
   save='Salvar',
-  clear_chat='Nova conversa',
+  clear_chat='Redefinir chat',
+  reset_confirm='Redefinir a conversa, o histórico e a memória da Eve neste navegador?',
   clear_mem='Limpar memória',
   empty_mem='Ainda em branco — apresente-se no chat ou adicione uma nota aqui.',
   limit_msg='Você atingiu o limite diário de mensagens grátis. Volte amanhã ou me ligue na linha de voz.',
@@ -199,7 +203,8 @@ UI = {
   fact_ph='Aggiungi un dettaglio (es. amo il rock e il caffè nero)',
   add='Aggiungi',
   save='Salva',
-  clear_chat='Nuova chat',
+  clear_chat='Reimposta chat',
+  reset_confirm='Azzerare la conversazione, la cronologia e la memoria di Eve in questo browser?',
   clear_mem='Cancella memoria',
   empty_mem='Ancora tutto vuoto — presentati in chat o scrivi qui qualcosa.',
   limit_msg='Hai raggiunto il limite giornaliero di messaggi gratuiti. Torna domani o chiamami sulla linea vocale.',
@@ -238,7 +243,8 @@ UI = {
   fact_ph='メモを追加（例: ロックとブラックコーヒーが好き）',
   add='追加',
   save='保存',
-  clear_chat='新しい会話',
+  clear_chat='チャットをリセット',
+  reset_confirm='このブラウザ内の会話履歴とEveの記憶をすべてリセットしますか？',
   clear_mem='記憶を消去',
   empty_mem='まだ白紙です。チャットで自己紹介するか、ここから追加してね。',
   limit_msg='本日の無料メッセージ上限に達しました。また明日話しかけるか、音声ホットラインで電話してね。',
@@ -277,7 +283,8 @@ UI = {
   fact_ph='添加一条信息（例如：喜欢摇滚和黑咖啡）',
   add='添加',
   save='保存',
-  clear_chat='新对话',
+  clear_chat='重置对话',
+  reset_confirm='要重置此浏览器中的聊天记录和 Eve 的记忆吗？',
   clear_mem='清空记忆',
   empty_mem='目前还是空白——在聊天里介绍一下自己，或者直接在这里添加。',
   limit_msg='今天的免费消息次数用完了——明天再来，或者直接打我的语音热线。',
@@ -316,7 +323,8 @@ UI = {
   fact_ph='Ajouter un détail (ex. j’aime le rock et le café noir)',
   add='Ajouter',
   save='Enregistrer',
-  clear_chat='Nouveau chat',
+  clear_chat='Réinitialiser',
+  reset_confirm='Réinitialiser la conversation, l\u2019historique et la mémoire d\u2019Eve dans ce navigateur ?',
   clear_mem='Effacer la mémoire',
   empty_mem='Page blanche pour l’instant — présente-toi dans le chat ou ajoute une note ici.',
   limit_msg='Tu as atteint la limite gratuite du jour — reviens demain ou appelle-moi sur la ligne vocale.',
@@ -355,7 +363,8 @@ UI = {
   fact_ph='Fakt hinzufügen (z. B. mag Rock und schwarzen Kaffee)',
   add='Hinzufügen',
   save='Speichern',
-  clear_chat='Neuer Chat',
+  clear_chat='Chat zurücksetzen',
+  reset_confirm='Gespräch, Verlauf und Eves Gedächtnis in diesem Browser zurücksetzen?',
   clear_mem='Gedächtnis löschen',
   empty_mem='Noch alles leer — stell dich im Chat vor oder trag hier etwas ein.',
   limit_msg='Dein kostenloses Tageslimit ist erreicht — komm morgen wieder oder ruf mich über die Hotline an.',
@@ -401,6 +410,7 @@ def render(B, lang, og_img):
         'limitMsg': U['limit_msg'],
         'callCta': U['call_cta'],
         'errMsg': U['err_msg'],
+        'resetConfirm': U['reset_confirm'],
     }
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
 
@@ -423,7 +433,7 @@ def render(B, lang, og_img):
     <div class="chat-bar-actions">
       <span class="chat-rem" data-chat-rem hidden></span>
       <button type="button" class="chat-pill" data-mem-toggle aria-expanded="false">{B.esc(U['mem_btn'])} <span class="chat-badge" data-mem-count>0</span></button>
-      <button type="button" class="chat-pill ghost" data-chat-reset>{B.esc(U['clear_chat'])}</button>
+      <button type="button" class="chat-pill danger" data-chat-reset title="{B.esc(U['reset_confirm'])}">↺ {B.esc(U['clear_chat'])}</button>
     </div>
   </header>
 

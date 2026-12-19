@@ -340,11 +340,35 @@
     }
   });
 
+  function clearAllChatStorage() {
+    try {
+      var toRemove = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && (k.indexOf('eve_chat_history_v1_') === 0 || k === KEY_MEM)) {
+          toRemove.push(k);
+        }
+      }
+      for (var j = 0; j < toRemove.length; j++) {
+        localStorage.removeItem(toRemove[j]);
+      }
+    } catch (e) {}
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
+      var hasData = history.length > 0 || memory.name || memory.facts.length > 0;
+      if (hasData && cfg.resetConfirm && !window.confirm(cfg.resetConfirm)) return;
       history = [];
-      saveHistory();
+      memory = { name: '', facts: [] };
+      clearAllChatStorage();
+      if (memPanel && !memPanel.hidden) {
+        memPanel.hidden = true;
+        if (memToggle) memToggle.setAttribute('aria-expanded', 'false');
+      }
+      renderMem();
       renderMessages();
+      if (inputEl) inputEl.focus();
     });
   }
 
