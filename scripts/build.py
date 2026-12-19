@@ -326,7 +326,7 @@ def topbar(lang, path, alts, solid=False):
     if PODCAST.get(lang): nav += f'<a href="{r}{podcast.path_podcast(lang)}"' + (' aria-current="page"' if path == podcast.path_podcast(lang) else '') + f'>{podcast.UI[lang]["nav"]}</a>'   # podcast (Muse), 14.12.2026
     nav += f'<a href="{r}{chat.path_chat(lang)}"' + (' aria-current="page"' if path == chat.path_chat(lang) else '') + f'>{chat.UI[lang]["nav"]}</a>'   # czat z Eve, 19.12.2026
     # Oficjalny sklep Eve (Fourthwall) — 19.12.2026, prośba Daniela: link w menu i stopce, w 9 językach
-    nav += f'<a class="navshop" href="{SHOP_URL}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="shop-nav">{SHOP_NAV[lang]}<span class="ext" aria-hidden="true">↗</span></a>'
+    nav += f'<a class="navshop" href="{shop_url(lang, 'nav')}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="shop-nav">{SHOP_NAV[lang]}<span class="ext" aria-hidden="true">↗</span></a>'
     # 9 języków: kompaktowe rozwijane menu (19.12.2026) — globus + kod aktywnego języka, na każdym ekranie
     llink = lambda l: (f'<a role="menuitem" href="{(r + alts.get(l, path_home(l))) or "./"}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"' + (' aria-current="true"' if l == lang else '')
                        + f'><span class="lc" aria-hidden="true">{LANG_LABEL[l]}</span><span class="ln">{LANG_NAME[l]}</span></a>')
@@ -339,6 +339,7 @@ def topbar(lang, path, alts, solid=False):
 <nav class="menu" data-menu>{nav}</nav></header>'''
 
 SHOP_URL = 'https://eveai-shop.fourthwall.com'
+def shop_url(lang, place): return f'{SHOP_URL}/?utm_source=eve-site&utm_medium=referral&utm_campaign=shop&utm_content={lang}-{place}'  # UTM per język i miejsce, 19.12.2026
 SHOP_NAV = {'pl': 'Sklep', 'en': 'Shop', 'es': 'Tienda', 'pt': 'Loja', 'it': 'Negozio', 'ja': 'ショップ', 'zh': '商店', 'fr': 'Boutique', 'de': 'Shop'}
 
 def path_gate(lang): return prefix(lang) + '18/'
@@ -388,7 +389,7 @@ def footer(lang, path, blog=False, ads=True):
     t, r = T[lang], root_for(path)
     note = f'<br><strong>{t["ai_note"]}</strong>' if blog else ''
     return f'''<footer><div><span class="mast">Eve.</span><br>© <span id="y">2026</span> Daniel Wodziński · Multiwersum Eve</div>
-{social(lang, 'foot')}<div style="max-width:52ch">{t['foot']}{note}<br><a href="{r}{path_blog(lang)}feed.xml">{t['rss']}</a> · <a href="{r}warianty/">{t['variants']}</a> · <a class="shopf" href="{SHOP_URL}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="shop-footer">{SHOP_NAV[lang]}</a><br><a class="forcr" href="{r}{path_creators(lang)}" data-goatcounter-click="creators-footer">{CR[lang]['foot_link']}</a><span class="appbtns"><button type="button" class="fbtn" data-eve-install hidden data-goatcounter-click="pwa-footer-install">{PWA_TXT[lang]['install']}</button><button type="button" class="fbtn" data-eve-push hidden data-goatcounter-click="push-footer-on">{PWA_TXT[lang]['push_on']}</button></span></div></footer>
+{social(lang, 'foot')}<div style="max-width:52ch">{t['foot']}{note}<br><a href="{r}{path_blog(lang)}feed.xml">{t['rss']}</a> · <a href="{r}warianty/">{t['variants']}</a> · <a class="shopf" href="{shop_url(lang, 'footer')}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="shop-footer">{SHOP_NAV[lang]}</a><br><a class="forcr" href="{r}{path_creators(lang)}" data-goatcounter-click="creators-footer">{CR[lang]['foot_link']}</a><span class="appbtns"><button type="button" class="fbtn" data-eve-install hidden data-goatcounter-click="pwa-footer-install">{PWA_TXT[lang]['install']}</button><button type="button" class="fbtn" data-eve-push hidden data-goatcounter-click="push-footer-on">{PWA_TXT[lang]['push_on']}</button></span></div></footer>
 <script src="{r}{av('js/eve.js')}"></script>{ad_script(lang, r, r + path_creators(lang), src=av('js/ads.js')) if ads else ''}{analytics()}</body></html>'''
 
 SLOT = '<div class="slot" aria-hidden="true"></div>'   # puste miejsce (ukryte przez .slot:empty)
