@@ -17,6 +17,7 @@ from pwa import pwa_head, build_pwa, write_pwa_client, refresh_asset_vers, av, T
 from ads import ad_banner, ad_script, build_ads_js   # reklama własna usługi (baner, okienko, pasek po komiksie)
 from hotline_i18n import UI as HLUI, LEGAL as HLLEGAL   # infolinia „Zadzwoń do Eve” (teksty w 9 językach)
 import podcast   # podcast Eve (/podcast/, strony Muse) — wygląd strony, karta na stronie głównej, /linki/
+import chat      # darmowy czat AI z Eve (/chat/) + eve-context.json
 import content   # dane z panelu „Eve Admin”: content/gallery.json, content/posts/*.json, content/ads.json (docs/admin-data-format.md)
 GAL = content.load_gallery(); SPONSOR = content.load_sponsor()
 SESSIONS_PANEL = content.load_sessions()      # content/sessions/*.json — nowe sesje zdjęciowe z panelu (/sesje/<slug>/); „czern” zostaje zaszyta niżej
@@ -323,6 +324,7 @@ def topbar(lang, path, alts, solid=False):
     nav += f'<a href="{r}{path_komiks(lang)}">{t["nav_komiks"]}</a>'
     nav += f'<a href="{r}{path_blog(lang)}">{t["nav"][4]}</a>'
     if PODCAST.get(lang): nav += f'<a href="{r}{podcast.path_podcast(lang)}"' + (' aria-current="page"' if path == podcast.path_podcast(lang) else '') + f'>{podcast.UI[lang]["nav"]}</a>'   # podcast (Muse), 14.12.2026
+    nav += f'<a href="{r}{chat.path_chat(lang)}"' + (' aria-current="page"' if path == chat.path_chat(lang) else '') + f'>{chat.UI[lang]["nav"]}</a>'   # czat z Eve, 19.12.2026
     link = lambda l, full: f'<a href="{(r + alts.get(l, path_home(l))) or "./"}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" title="{LANG_NAME[l]}"' + (' aria-current="true"' if l == lang else '') + f'>{LANG_NAME[l] if full else LANG_LABEL[l]}</a>'
     langs = ''.join(link(l, False) for l in LANGS)
     # 9 języków: na szerokim ekranie skróty w rzędzie, na węższym (≤1180 px) rozwijana lista z pełnymi nazwami
@@ -437,6 +439,7 @@ def home(lang, posts):
 </section>
 {SLOT}
 <div class="wrap">
+{chat.home_card(sys.modules[__name__], lang, r)}
 {hotline_teaser(lang, r)}
 {podcast.home_card(sys.modules[__name__], lang, PODCAST[lang], r) if PODCAST.get(lang) else ''}
 <section id="o-eve" class="sec">
@@ -893,6 +896,7 @@ def linki_page(lang, posts, path=None):
         cv = p['cover'] and (p['cover'] + '-thumb' if os.path.exists(os.path.join(ROOT, f'assets/img/{p["cover"]}-thumb.webp')) else p['cover'])
         ph = f'<img src="{r}assets/img/{cv}.webp" alt="" width="56" height="56" loading="lazy">' if cv else '✦'
         links += btn(utm(r + path_post(lang, p['slug'])), p['title'], L['latest'], ph, cls=' feat', ev='latest-post')
+    links += btn(utm(r + chat.path_chat(lang)), chat.UI[lang]['bio'], chat.UI[lang]['bio_sub'], chat.SVG_CHAT, ev='chat')
     links += btn(utm(r + path_hotline(lang)), HLUI[lang]['nav'], HLUI[lang]['kicker'], SVG_PHONE.replace('width="28" height="28"', 'width="22" height="22"'), ev='hotline')
     if PODCAST.get(lang): links += btn(utm(r + podcast.path_podcast(lang)), podcast.UI[lang]['bio'], podcast.UI[lang]['bio_sub'], podcast.SVG_MIC, ev='podcast')   # podcast (14.12.2026)
     links += btn(utm(r + path_komiks(lang)), L['comic'], L['comic_sub'], '✎', ev='komiks')
@@ -1086,7 +1090,7 @@ def main():
     build_ads_js(write)
     write_pwa_client(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME)
     extra = [f'css/themes/{THEME}.css'] if THEME != content.DEFAULT_THEME else []
-    refresh_asset_vers(ROOT, ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js', 'js/podcast.js'] + extra)
+    refresh_asset_vers(ROOT, ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js', 'js/podcast.js', 'js/chat.js'] + extra)
     posts, slugs = load_posts()
     podcast.sync_sources(ROOT)   # jeśli Muse nadpisał stronę podcastu, zapisz jego wersję jako źródło
     PODCAST.clear()
@@ -1130,6 +1134,8 @@ def main():
         write(path_creators(l) + 'index.html', creators_page(l))
         og_image(os.path.join(ROOT, f'og/hotline-{l}.jpg'), HOTLINE_PHOTO, HLUI[l]['kicker'], HLUI[l]['h1'], lang=l)
         write(path_hotline(l) + 'index.html', hotline_page(l))
+        og_image(os.path.join(ROOT, f'og/chat-{l}.jpg'), chat.PHOTO, chat.UI[l]['kicker'], chat.UI[l]['h1'], lang=l)
+        write(chat.path_chat(l) + 'index.html', chat.render(sys.modules[__name__], l, f'og/chat-{l}.jpg'))
         write(path_hl_terms(l) + 'index.html', hotline_legal_page(l, 'terms'))
         write(path_hl_priv(l) + 'index.html', hotline_legal_page(l, 'privacy'))
         og_image(os.path.join(ROOT, f'og/linki-{l}.jpg'), 'assets/img/eve-spojrzenie-noir.webp', LINKI[l]['kicker'], LINKI[l]['bio'].split(' · ')[0], lang=l)
@@ -1143,8 +1149,9 @@ def main():
         og_image(os.path.join(ROOT, og), podcast.latest_cover(PODCAST[l]) or podcast.PHOTO, podcast._txt(PODCAST[l].get('kicker')) or 'Podcast', podcast.UI[l]['bio_sub'], lang=l)
         write(podcast.path_podcast(l) + 'index.html', podcast.render(sys.modules[__name__], l, PODCAST[l], og))
     build_sessions(write)   # /sesje/<slug>/ (czern + content/sessions/*.json) w 9 językach + OG
+    chat.write_context_json(sys.modules[__name__], posts, write)   # /eve-context.json dla czatu i infolinii
     write('en/linki/index.html', linki_page('en', posts, 'en/linki/'))   # kopia EN (canonical -> /linki/)
-    urls = [path_home(l) for l in LANGS] + [path_hotline(l) for l in LANGS] + [path_hl_terms(l) for l in LANGS] + [path_hl_priv(l) for l in LANGS] + [path_linki(l) for l in LINKI_ORDER] + [path_komiks(l) for l in COMIC_LANGS] + [path_komiks2(l) for l in COMIC_LANGS] + ([path_komiks3(l) for l in COMIC_LANGS] if COMIC3_PUBLISHED else []) + ['sesje/'] + [path_sesja(l) for l in LANGS] + [path_session(l, x['slug']) for x in SESSIONS_PANEL for l in LANGS] + [path_creators(l) for l in LANGS] + [path_blog(l) for l in LANGS] + [podcast.path_podcast(l) for l in LANGS if l in PODCAST] + [path_post(l, p['slug']) for l in LANGS for p in posts[l]]
+    urls = [path_home(l) for l in LANGS] + [chat.path_chat(l) for l in LANGS] + [path_hotline(l) for l in LANGS] + [path_hl_terms(l) for l in LANGS] + [path_hl_priv(l) for l in LANGS] + [path_linki(l) for l in LINKI_ORDER] + [path_komiks(l) for l in COMIC_LANGS] + [path_komiks2(l) for l in COMIC_LANGS] + ([path_komiks3(l) for l in COMIC_LANGS] if COMIC3_PUBLISHED else []) + ['sesje/'] + [path_sesja(l) for l in LANGS] + [path_session(l, x['slug']) for x in SESSIONS_PANEL for l in LANGS] + [path_creators(l) for l in LANGS] + [path_blog(l) for l in LANGS] + [podcast.path_podcast(l) for l in LANGS if l in PODCAST] + [path_post(l, p['slug']) for l in LANGS for p in posts[l]]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     build_pwa(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME, client=False)   # tylko sw.js (js/pwa.js już na początku main; VERSION liczy też strony główne)
     print(f'OK: {sum(len(v) for v in posts.values())} wpisów ({", ".join(f"{l}:{len(posts[l])}" for l in LANGS)}), {len(urls)} stron.')
