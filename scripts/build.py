@@ -1099,7 +1099,7 @@ def main():
     build_ads_js(write)
     write_pwa_client(ROOT, write, None if THEME == content.DEFAULT_THEME else THEME)
     extra = [f'css/themes/{THEME}.css'] if THEME != content.DEFAULT_THEME else []
-    refresh_asset_vers(ROOT, ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js', 'js/podcast.js', 'js/chat.js'] + extra)
+    refresh_asset_vers(ROOT, ['css/eve.css', 'js/eve.js', 'js/pwa.js', 'js/ads.js', 'js/hotline.js', 'js/podcast.js', 'js/chat.js', 'js/muse-popup.js'] + extra)
     posts, slugs = load_posts()
     podcast.sync_sources(ROOT)   # jeśli Muse nadpisał stronę podcastu, zapisz jego wersję jako źródło
     PODCAST.clear()

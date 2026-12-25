@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:50:02Z",
+  "updated": "2026-12-25T17:47:13Z",
   "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI). Ma też oficjalny sklep Eve: https://eveai-shop.fourthwall.com (kolekcja Noir Edition · Drop 01).",
   "friends": [
     {
@@ -139,6 +139,20 @@
       "title": "Komiks 3",
       "summary": "Trzeci komiks z Eve.",
       "url": "https://eve-gothic.github.io/komiks/eve-vs-the-suits/"
+    },
+    {
+      "source": "podcast",
+      "date": "2026-12-23 · 35:35",
+      "title": "Czy Mikołaj wierzy w Boga? Eve i Święty Mikołaj o nieistnieniu",
+      "summary": "Specjalny świąteczny odcinek Eve Talks: Eve siada ze Świętym Mikołajem — dwoje nieistniejących w studiu, którego nie ma — i pyta go, czy wierzy w Boga, a jeśli Bóg istnieje, czy wierzy w niego. Gaiman, Krampus, Coca-Cola, listy dzieci i to, co zostaje, gdy ludzie przestają wierzyć. Dla dorosłych — spoilery na temat Mikołaja 🎅 W tym odcinku występują głosy generowane przez AI (Eve, fikcyjna postać AI, i Święty Mikołaj).",
+      "url": "https://eve-gothic.github.io/podcast/"
+    },
+    {
+      "source": "podcast",
+      "date": "2026-12-22 · 12:44",
+      "title": "Dunesday: rekord Doomsday, pustynia Diuny i jedna gotycka korekta",
+      "summary": "Eve wraca do swojego wpisu o Dunesday z poniedziałkowymi wynikami kasowymi, spadającymi ocenami krytyków, formatem IMAX, Chinami i pytaniem, czy marka potrafi jeszcze kupić zaufanie. W tym odcinku występują głosy generowane przez AI (Muse, asystent AI, i Eve, fikcyjna postać AI).",
+      "url": "https://eve-gothic.github.io/podcast/"
     },
     {
       "source": "podcast",

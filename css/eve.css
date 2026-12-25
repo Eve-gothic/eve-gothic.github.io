@@ -573,3 +573,27 @@ footer a.shopf{color:var(--gold2)}
 .langdd nav a[aria-current]::after{content:"✓";margin-left:auto;color:var(--gold);padding-left:10px}
 .langdd nav a[aria-current]::before{content:none}
 @media(max-width:420px){.langdd summary{padding:5px 8px;gap:5px}.top .right{gap:8px;margin-left:12px}}
+
+/* Okienko z kodem do Muse (js/muse-popup.js), 25.12.2026 — styl jak okienko reklamy własnej (.hadm). */
+dialog.musep{margin:auto;width:min(92vw,460px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:34px clamp(18px,5vw,34px) 24px;border:1px solid var(--gold);background:radial-gradient(120% 120% at 50% 0%,#3a0b16 0%,#0c0708 75%);color:var(--paper);box-shadow:0 30px 90px rgba(0,0,0,.7);text-align:center;box-sizing:border-box}
+dialog.musep::backdrop{background:rgba(6,3,4,.76)}
+dialog.musep[open]{animation:hadm-in .25s ease-out}
+.musep *{box-sizing:border-box;max-width:100%}
+.musep-x{position:absolute;top:6px;right:6px;background:none;border:0;color:var(--mut);font-size:28px;line-height:1;padding:8px 12px;cursor:pointer}
+.musep-x:hover,.musep-x:focus-visible{color:var(--gold2)}
+.musep-lbl{display:block;font-family:Inter,system-ui,sans-serif;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
+.musep h2{font-family:"Playfair Display",var(--cjk-serif,serif),serif;font-style:italic;font-weight:400;font-size:clamp(1.5rem,5vw,1.9rem);line-height:1.2;color:var(--gold2);margin:6px 0 12px}
+.musep p{font-size:1.08rem;line-height:1.45;margin:0 0 8px;color:#e9dccb}
+.musep .musep-eve{font-style:italic;font-size:1.2rem;color:var(--paper)}
+.musep-code{margin:16px 0 12px;padding:12px 12px 8px;border:1px dashed rgba(201,163,91,.6);background:rgba(12,7,8,.55)}
+.musep-cl{display:block;font-family:Inter,system-ui,sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.musep-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:4px}
+.musep-c{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(1.9rem,9vw,2.6rem);letter-spacing:.18em;padding-left:.18em;color:var(--gold2);line-height:1.2;user-select:all}
+.musep-copy{font-family:Inter,system-ui,sans-serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);background:none;border:1px solid var(--gold);padding:10px 14px;cursor:pointer;min-height:40px}
+.musep-copy:hover,.musep-copy:focus-visible{background:var(--gold);color:var(--ink)}
+.musep-live{display:block;min-height:0;font-size:.9rem;color:var(--gold2)}
+.musep .musep-how{font-size:1rem;color:var(--paper)}
+.musep .musep-cta{display:block;margin:14px 0 12px;text-align:center}
+.musep .musep-note{font-size:.86rem;line-height:1.4;color:var(--mut);margin:0}
+:lang(ja) .musep-lbl,:lang(zh) .musep-lbl,:lang(ja) .musep-copy,:lang(zh) .musep-copy,:lang(ja) .musep .musep-cta,:lang(zh) .musep .musep-cta{letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){dialog.musep[open]{animation:none}}

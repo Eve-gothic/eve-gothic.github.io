@@ -54,7 +54,8 @@ def pwa_head(r, lang):
             f'<link rel="icon" type="image/png" sizes="192x192" href="{r}{PWA_DIR}icon-192.png">'
             '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eve">'
-            f'<script src="{r}{av("js/pwa.js")}" data-lang="{lang}" defer></script>')
+            f'<script src="{r}{av("js/pwa.js")}" data-lang="{lang}" defer></script>'
+            f'<script src="{r}{av("js/muse-popup.js")}" defer></script>')   # okienko z kodem do Muse, 25.12.2026
 
 # ---------- ikony ----------
 def _badge_font_path():
