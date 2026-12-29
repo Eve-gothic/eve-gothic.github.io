@@ -12,8 +12,8 @@ import os, re, html
 
 LANGS = ['pl', 'en', 'es', 'pt', 'it', 'ja', 'zh', 'fr', 'de']
 MARK = '<!-- eve-podcast-styled v1 -->'
-PHOTO = 'assets/img/eve-podcast-wolf.webp'   # 14.12.2026: nowe zdjęcie od Daniela (1024x1280)
-PHOTO_THUMB = 'assets/img/eve-podcast-wolf-thumb.webp'
+PHOTO = 'assets/img/eve-podcast-mic-v2.webp'   # 14.12.2026: nowe zdjęcie od Daniela (1024x1280)
+PHOTO_THUMB = 'assets/img/eve-podcast-mic-v2-thumb.webp'
 PHOTO_ALT = {'pl': 'Eve przy mikrofonie', 'en': 'Eve at the microphone', 'es': 'Eve frente al micrófono', 'pt': 'Eve ao microfone', 'it': 'Eve al microfono', 'ja': 'マイクの前のEve', 'zh': 'Eve 站在麦克风前', 'fr': 'Eve au micro', 'de': 'Eve am Mikrofon'}
 SRC_DIR = 'content/podcast'
 AUDIO_DIR = 'assets/podcast'   # lokalne kopie odcinków (muse.ai blokuje odtwarzanie na innych stronach: Cross-Origin-Resource-Policy: same-origin)
