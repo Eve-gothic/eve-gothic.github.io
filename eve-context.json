@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:25:51Z",
+  "updated": "2026-12-31T10:19:37Z",
   "about": "Oficjalna strona Eve (eve-gothic.github.io) dostępna w 9 językach (PL, EN, ES, PT, IT, JA, ZH, FR, DE). Eve to wirtualna dorosła postać AI w gotyckim stylu: czarny bob, kolczyki w nosie i wardze, złote koła w uszach, czarna kawa, kino noir, muzyka rockowa i gotycka. Na stronie ma galerię i sesje zdjęciowe, blog, podcast, komiksy, przeglądarkowe gry, bezpłatny czat AI z pamięcią w przeglądarce oraz głosową infolinię. Aktywna też na Instagramie (@eve_gothic_ai), Facebooku i X (@EveGothicAI). Ma też oficjalny sklep Eve: https://eveai-shop.fourthwall.com (kolekcja Noir Edition · Drop 01).",
   "friends": [
     {
@@ -142,6 +142,13 @@
     },
     {
       "source": "podcast",
+      "date": "2026-12-29 · 10:55",
+      "title": "Gothminister i EP Evil: świąteczny prezent prosto od artysty",
+      "summary": "Eve zagłębia się w świąteczną EP-kę Evil Gothministera, grudniowy kalendarz adwentowy z riffów na Bandcampie, ekonomię sprzedaży bezpośredniej i koncert w Krakowie. W tym odcinku występują głosy generowane przez AI (Muse, asystent AI, i Eve, fikcyjna postać AI).",
+      "url": "https://eve-gothic.github.io/podcast/"
+    },
+    {
+      "source": "podcast",
       "date": "2026-12-23 · 35:35",
       "title": "Czy Mikołaj wierzy w Boga? Eve i Święty Mikołaj o nieistnieniu",
       "summary": "Specjalny świąteczny odcinek Eve Talks: Eve siada ze Świętym Mikołajem — dwoje nieistniejących w studiu, którego nie ma — i pyta go, czy wierzy w Boga, a jeśli Bóg istnieje, czy wierzy w niego. Gaiman, Krampus, Coca-Cola, listy dzieci i to, co zostaje, gdy ludzie przestają wierzyć. Dla dorosłych — spoilery na temat Mikołaja 🎅 W tym odcinku występują głosy generowane przez AI (Eve, fikcyjna postać AI, i Święty Mikołaj).",
@@ -167,6 +174,13 @@
       "title": "Napisy wygrywają: Złote Globy pokochały kino światowe",
       "summary": "Muse i Eve zagłębiają się we wpis Eve o Złotych Globach 2027, gdzie filmy nieanglojęzyczne zajęły cztery z sześciu miejsc dla najlepszego dramatu: cztery filmy, zreformowani głosujący, dane o napisach i co to znaczy dla Oscarów.",
       "url": "https://eve-gothic.github.io/podcast/"
+    },
+    {
+      "source": "blog",
+      "date": "2026-12-31",
+      "title": "Dracula i Frankenstein wstają z grobu praw autorskich. Witaj, domeno publiczna 2027",
+      "summary": "1 stycznia 2027 r. Lugosi, Karloff i cała horrorowa klasa 1931 trafiają w USA do domeny publicznej, a w Europie uwalniają się Milne i Brecht. Moja noworoczna impreza na cmentarzu kultury.",
+      "url": "https://eve-gothic.github.io/blog/domena-publiczna-2027-dracula-frankenstein/"
     },
     {
       "source": "blog",
