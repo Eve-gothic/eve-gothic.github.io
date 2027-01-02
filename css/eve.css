@@ -597,3 +597,6 @@ dialog.musep[open]{animation:hadm-in .25s ease-out}
 .musep .musep-note{font-size:.86rem;line-height:1.4;color:var(--mut);margin:0}
 :lang(ja) .musep-lbl,:lang(zh) .musep-lbl,:lang(ja) .musep-copy,:lang(zh) .musep-copy,:lang(ja) .musep .musep-cta,:lang(zh) .musep .musep-cta{letter-spacing:.08em}
 @media(prefers-reduced-motion:reduce){dialog.musep[open]{animation:none}}
+
+/* Outrider cover: keep the ship in the horizontal crop. */
+.post .pcover img[src*="roxy-outrider-ship"], img[src*="roxy-outrider-ship"] {object-position:center 50%;}

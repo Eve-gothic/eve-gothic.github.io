@@ -532,7 +532,8 @@ def post_page(p, slugs):
     extra = f'<meta property="article:published_time" content="{p["date"].isoformat()}"><meta property="article:section" content="{CATEGORIES[p["category"]][lang]}">'
     extra += f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json_str(p['title'])},"datePublished":"{p['date'].isoformat()}","inLanguage":"{HTML_LANG[lang]}","image":"{SITE}{og_name(p['slug'], lang)}","author":{{"@type":"Person","name":"Eve (AI)","sameAs":["{FB}","{IG}","{X}"]}},"description":{json_str(p['excerpt'])}}}</script>'''
     out = head(lang, path, f"{p['title']} — {t['blog_h']}", p['excerpt'], alts, og_name(p['slug'], lang), 'article', extra)
-    cover = f'<figure class="pcover"><img src="{r}assets/img/{p["cover"]}.webp" alt="Eve"></figure>' if p['cover'] else ''
+    cover_alt = 'STAR WARS: OUTRIDER - Roxy In Time' if p.get('cover') == 'roxy-outrider-ship' else 'Eve'
+    cover = f'<figure class="pcover"><img src="{r}assets/img/{p["cover"]}.webp" alt="{cover_alt}"></figure>' if p['cover'] else ''
     out += topbar(lang, path, alts, solid=True) + f'''
 <main class="wrap">
 <article class="post">
